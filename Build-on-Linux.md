@@ -1,7 +1,7 @@
 ## Ubuntu 16.04
 
 ```bash
-sudo apt install git libassimp-dev libqglviewer-dev qt5-default ...
+sudo apt install git libbullet-dev libassimp-dev libqglviewer-dev qt5-default
 ```
 WIP
 ```bash
