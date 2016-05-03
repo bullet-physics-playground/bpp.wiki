@@ -1,4 +1,0 @@
-```lua
-print("Hello, World!")
-```
-
