@@ -3,6 +3,14 @@
 ```bash
 sudo apt install git libbullet-dev libassimp-dev libqglviewer-dev qt5-default
 ```
+Library versions:
+```
+libbullet-dev   2.83.6+dfsg-3
+libassimp-dev      3.2~dfsg-3
+libqglviewer-dev 2.6.3+dfsg1
+qt5-default      5.5.1+dfsg-1
+```
+
 WIP
 ```bash
 git clone https://github.com/bullet-physics-playground/bpp
