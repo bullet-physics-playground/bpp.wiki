@@ -6,5 +6,5 @@
 
 ### Demos explained
 
-* [00-hello.lua](00-hello.lua)
+* A Box of Oranges: [demo/jaimevives/box-w-oranges.lua](https://github.com/bullet-physics-playground/bpp/blob/master/demo/jaimevives/box-w-oranges.lua), [POV-Ray files](https://github.com/bullet-physics-playground/bpp/tree/master/export/box-w-oranges)
 * ..
