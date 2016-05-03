@@ -6,17 +6,17 @@ WIP
 
 ```bash
 sudo apt -y install libbullet-dev libassimp-dev lua5.2 libluabind-dev
-sudo apt -y install libqglviewer-dev freeglut3-dev libglew-dev  qt5-default
+sudo apt -y install libqglviewer-dev freeglut3-dev libglew-dev qt5-default
 ```
 Library versions:
 ```
 libbullet-dev    2.83.6+dfsg-3
 libassimp-dev       3.2~dfsg-3
-freeglut3-dev     2.8.1-2
-libglew-dev      1.13.0-2
-libqglviewer-dev  2.6.3+dfsg1
 lua5.2            5.2.4-1
 libluabind-dev    0.9.1+dfsg-1
+libqglviewer-dev  2.6.3+dfsg1
+freeglut3-dev     2.8.1-2
+libglew-dev      1.13.0-2
 qt5-default       5.5.1+dfsg-1
 ```
 
