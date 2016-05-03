@@ -13,7 +13,6 @@ libluabind-dev   0.9.1+dfsg-1
 qt5-default      5.5.1+dfsg-1
 ```
 
-WIP
 ```bash
 git clone https://github.com/bullet-physics-playground/bpp
 cd bpp
@@ -21,3 +20,7 @@ qmake
 make -j $(nproc)
 ./bpp
 ```
+
+## Ubuntu 16.04
+
+WIP
