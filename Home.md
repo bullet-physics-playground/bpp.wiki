@@ -1,7 +1,8 @@
 ### Build
 
-* [Linux](Build on Linux)
-* 
+* [Build on Linux](Build on Linux)
+* [Build on Window](Build on Windows)
+* [Build on Mac OS-X](Build on Mac OS-X)
 
 ### Demos explained
 
