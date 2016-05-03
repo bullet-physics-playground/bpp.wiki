@@ -2,6 +2,13 @@
 
 WIP
 
+Library versions:
+```
+libassimp-dev      3.0~dfsg-2
+libbullet-dev     2.81-rev2613
+libluabind-dev   0.9.1+dfsg-8
+```
+
 ## Ubuntu 16.04
 
 ```bash
