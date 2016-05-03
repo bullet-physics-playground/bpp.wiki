@@ -1,3 +1,7 @@
+## Ubuntu 14.04
+
+WIP
+
 ## Ubuntu 16.04
 
 ```bash
@@ -20,7 +24,3 @@ qmake
 make -j $(nproc)
 ./bpp
 ```
-
-## Ubuntu 16.04
-
-WIP
