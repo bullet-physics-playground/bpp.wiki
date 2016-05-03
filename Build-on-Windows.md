@@ -1,1 +1,1 @@
-To be written. Feel free to improve, as I do not have a Windows PC – [@koppi](https://github.com/koppi)
+To be written. Feel free to improve, as I do not have a Windows PC. – [@koppi](https://github.com/koppi)
