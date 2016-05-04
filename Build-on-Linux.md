@@ -36,7 +36,7 @@ qt5-default       5.5.1+dfsg-1
 sudo apt -y install git
 git clone https://github.com/bullet-physics-playground/bpp
 cd bpp
-qmake
+QT_SELECT=qt5 qmake
 make -j $(nproc)
 ./bpp
 ```
