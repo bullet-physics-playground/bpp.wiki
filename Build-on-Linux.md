@@ -2,8 +2,19 @@
 
 ```bash
 sudo apt -y install libbullet-dev libassimp-dev lua5.2 libluabind-dev
-sudo apt -y install libqglviewer-dev freeglut3-dev libglew-dev qt5-default
+sudo apt -y install freeglut3-dev libglew-dev qt5-default
 ```
+
+The Debian package [libqglviewer-dev](https://packages.debian.org/jessie/libqglviewer-dev) is linked against Qt4, we need a version linked against Qt5:
+
+```bash
+apt-get source libqglviewer-dev
+cd libqglviewer-2.5.3*
+QT_SELECT=qt5 qmake
+make -j $(nproc)
+sudo make install
+```
+
 Library versions:
 ```
 libassimp-dev      3.0~dfsg-3
