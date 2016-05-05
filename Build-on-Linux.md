@@ -1,4 +1,4 @@
-## Debian / Jessie
+## Debian/Jessie, Ubuntu 14.04
 
 ```bash
 sudo apt -y install libbullet-dev libassimp-dev lua5.2 libluabind-dev
@@ -15,7 +15,7 @@ make -j $(nproc)
 sudo make install
 ```
 
-Library versions:
+Library versions on Debian/Jessie:
 ```
 libassimp-dev      3.0~dfsg-3
 libbullet-dev     2.82-r2704+d
@@ -27,11 +27,7 @@ libqglviewer-dev 2.5.3+dfsg-4
 qt5-default      5.3.2+dfsg-4
 ```
 
-## Ubuntu 14.04
-
-WIP
-
-Library versions:
+Library versions on Ubuntu 14.04:
 ```
 libassimp-dev       3.0~dfsg-2
 libbullet-dev      2.81-rev2613
