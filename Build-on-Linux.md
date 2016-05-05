@@ -15,6 +15,11 @@ make -j $(nproc)
 sudo make install
 ```
 
+In case you have a version of the Debian pacakge libqglviewer installed linked against Qt4 remove as a workaround:
+```bash
+sudo apt remove --purge libqglviewer* # this will break other Debian / apps that require libqglviewer linked against Qt4 however.
+```
+
 Library versions on Debian/Jessie:
 ```
 libassimp-dev      3.0~dfsg-3
