@@ -7,7 +7,8 @@ sudo apt -y install freeglut3-dev libglew-dev qt5-default
 
 The package libqglviewer-dev is linked against Qt4 (on [Debian/Jessie](https://packages.debian.org/jessie/libqglviewer-dev), on [Ubuntu 14.04](http://packages.ubuntu.com/trusty/libqglviewer-dev)), we need a version linked against Qt5:
 ```bash
-sudo apt remove --purge libqglviewer* # this will break other Debian / apps that require libqglviewer linked against Qt4 however.
+# this will break other apps that require the libqglviewer Debian package linked against Qt4
+sudo apt remove --purge libqglviewer*
 apt-get source libqglviewer-dev
 cd libqglviewer-2.5.3*
 QT_SELECT=qt5 qmake
