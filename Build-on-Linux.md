@@ -5,7 +5,7 @@ sudo apt -y install libbullet-dev libassimp-dev lua5.2 libluabind-dev
 sudo apt -y install freeglut3-dev libglew-dev qt5-default
 ```
 
-The Debian package [libqglviewer-dev](https://packages.debian.org/jessie/libqglviewer-dev) is linked against Qt4, we need a version linked against Qt5:
+The package libqglviewer-dev is linked against Qt4 on [Debian/Jessie](https://packages.debian.org/jessie/libqglviewer-dev), on [Ubuntu 14.04]](http://packages.ubuntu.com/trusty/libqglviewer-dev)) , we need a version linked against Qt5:
 
 ```bash
 apt-get source libqglviewer-dev
