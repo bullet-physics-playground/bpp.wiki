@@ -1,3 +1,21 @@
+## Debian / Jessie
+
+```bash
+sudo apt -y install libbullet-dev libassimp-dev lua5.2 libluabind-dev
+sudo apt -y install libqglviewer-dev freeglut3-dev libglew-dev qt5-default
+```
+Library versions:
+```
+libassimp-dev      3.0~dfsg-3
+libbullet-dev     2.82-r2704+d
+XXX lua5.1 or lua5.2?
+libluabind-dev   0.9.1+dfsg-9
+freeglut3-dev    2.8.1-2
+libglew-dev     1.10.0-3
+libqglviewer-dev 2.5.3+dfsg-4
+qt5-default      5.3.2+dfsg-4
+```
+
 ## Ubuntu 14.04
 
 WIP
