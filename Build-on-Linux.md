@@ -67,3 +67,7 @@ QT_SELECT=qt5 qmake
 make -j $(nproc)
 ./bpp
 ```
+
+## OpenSUSE 12.1
+
+* [This link](https://jholsenback.wordpress.com/2012/11/28/installing-koppis-bullet-physics-playground) refers to the install instructions of older, Qt4 based version of BPP.
