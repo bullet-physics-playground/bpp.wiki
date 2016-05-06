@@ -41,6 +41,15 @@ libqglviewer-dev  2.5.0+dfsg-1
 qt5-default       5.2.1+dfsg-1
 ```
 
+```bash
+sudo apt -y install git
+git clone https://github.com/bullet-physics-playground/bpp
+cd bpp
+QT_SELECT=qt5 qmake
+make -j $(nproc)
+./bpp
+```
+
 ## Ubuntu 16.04
 
 ```bash
