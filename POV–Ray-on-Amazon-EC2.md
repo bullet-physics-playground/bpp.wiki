@@ -96,7 +96,7 @@ or a looped version ```00-hello-loop.mkv```:
 $ make mkv-loop
 ```
 
-#### Upload your first POV-Ray movie to YouTube:
+#### Upload your first POV-Ray movie to YouTube (optional):
 
 * Upload ```00-hello.mkv``` to YouTube:
 
@@ -109,3 +109,5 @@ or upload ```00-hello-loop.mkv``` to YouTube:
 ```bash
 $ make youtube-up-loop
 ```
+
+Please post your results at http://news.povray.org/povray.animations
