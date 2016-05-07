@@ -84,7 +84,7 @@ $ make final
 
   POV-Ray creates the files ```00-hello-[N].png```.
 
-* Create the file ```00-hello.mkv```:
+* To create the movie file ```00-hello.mkv``` run:
 
 ```bash
 $ make mkv
