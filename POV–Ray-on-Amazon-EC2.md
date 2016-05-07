@@ -32,7 +32,7 @@ To create a dedicated EC2 instance for POV-Ray 3.7 with Ubuntu 14.04 LTS:
 
 #### Setup ssh on your computer
 
-* Download the ec2.pem key from the [EC2 Management Console](https://us-west-2.console.aws.amazon.com/ec2/v2/home#KeyPairs:sort=keyName) and copy it to ```~/.ssh/ec2.pem```.
+* Download the ```ec2.pem``` file from the [EC2 Management Console](https://us-west-2.console.aws.amazon.com/ec2/v2/home#KeyPairs:sort=keyName) and copy it to ```~/.ssh/ec2.pem```.
 
 * Set permissions:
 
@@ -50,9 +50,7 @@ Host ec2
  IdentityFile ~/.ssh/ec2.pem
 ```
 
-* Check that ssh works:
-
-  You should be able to login to the instance without entering a password.
+* Check that ssh works – you now should be able to login to the EC2 instance without entering a password.
 
 ```bash
 $ ssh ec2
@@ -61,13 +59,51 @@ $ ssh ec2
 #### Setup POV-Ray, ffmpeg, youtube-upload
 
 ```bash
-ubuntu@ec2~$ sudo apt-get -y install make povray ...
+ubuntu@ec2~$ sudo apt-get -y install htop screen make povray
 ```
 
-#### Upload your first POV-Ray scene to the EC2 instance and start the rendering process
+#### Render your first POV-Ray movie to the EC2
 
-* To be written..
+* Upload the ```00-hello``` POV-Ray scene files exported with BPP to EC2:
+
+```bash
+$ cd ~/bpp/exports/00-hello
+$ make ec2-up
+```
+
+* Login to the EC2 instance and start the rendering process in a screen session:
+
+```bash
+$ ssh ec2
+$ screen
+$ cd 00-hello
+$ make final
+```
+
+  POV-Ray creates the files ```00-hello-[N].png```.
+
+* Create the file ```00-hello.mkv```:
+
+```bash
+$ make mkv
+```
+
+or a looped version ```00-hello-loop.mkv```:
+
+```bash
+$ make mkv-loop
+```
 
 #### Upload your first POV-Ray movie to YouTube:
 
-* To be written..
+* Upload ```00-hello.mkv``` to YouTube:
+
+```bash
+$ make youtube-up
+```
+
+or upload ```00-hello-loop.mkv``` to YouTube:
+
+```bash
+$ make youtube-up-loop
+```
