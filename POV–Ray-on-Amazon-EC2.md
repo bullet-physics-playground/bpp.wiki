@@ -50,7 +50,9 @@ Host ec2
  IdentityFile ~/.ssh/ec2.pem
 ```
 
-* Check that ssh works – you now should be able to login to the EC2 instance without entering a password.
+* Check that ssh works.
+
+  You now should be able to login to the EC2 instance without entering a password.
 
 ```bash
 $ ssh ec2
