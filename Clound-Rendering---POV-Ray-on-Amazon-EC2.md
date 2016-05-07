@@ -1,6 +1,6 @@
 #### Initial setup
 
-To and make it accessible via SSH, do the following steps:
+To create an EC2 instance on Amazon with Ubuntu 14.04 LTS and to make it accessible via SSH, do the following steps:
 
 * Sign in to Amazon Web Services (AWS) Console: https://aws.amazon.com/
 
