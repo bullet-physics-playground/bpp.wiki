@@ -1,10 +1,10 @@
 #### Initial setup
 
+To create a dedicated EC2 instance for POV-Ray 3.7 with Ubuntu 14.04 LTS:
+
 * Sign in to Amazon Web Services (AWS) Console at https://aws.amazon.com : 
 
 ![AWS Console](pics/aws-console.png)
-
-create an EC2 instance with Ubuntu 14.04 LTS:
 
 * Click "Compute -> EC2 -> Launch Instance":
 
