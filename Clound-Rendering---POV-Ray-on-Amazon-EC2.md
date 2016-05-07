@@ -1,6 +1,6 @@
 #### Initial setup
 
-* Sign in to Amazon Web Services (AWS) Console: https://aws.amazon.com/
+* Sign in to Amazon Web Services (AWS) Console at https://aws.amazon.com : 
 
 ![AWS Console](pics/aws-console.png)
 
