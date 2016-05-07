@@ -52,7 +52,7 @@ Host ec2
 
 * Check that ssh works.
 
-  You now should be able to login to the EC2 instance without entering a password.
+  You now should be able to login to the EC2 instance without entering a password:
 
 ```bash
 $ ssh ec2
