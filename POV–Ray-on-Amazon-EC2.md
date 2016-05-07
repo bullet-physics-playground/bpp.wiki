@@ -30,7 +30,16 @@ To create a dedicated EC2 instance for POV-Ray 3.7 with Ubuntu 14.04 LTS:
 
 ![EC2 SSH](pics/ec2-ssh.png)
 
-#### Setup ssh on your computer:
+#### Setup ssh on your computer
+
+* Download the ec2.pem key from the [EC2 Management Console](https://us-west-2.console.aws.amazon.com/ec2/v2/home#KeyPairs:sort=keyName) and copy it to ```~/.ssh/ec2.pem```.
+
+* Set permissions:
+
+```bash
+$ chmod 400 ~/.ssh/ec2.pem
+
+* Add to your ~/ssh/config the following lines:
 
 ```bash
 $ tail -n 7 ~/.ssh/config
@@ -39,20 +48,27 @@ Host ec2
  Hostname ec2-52-25-43-224.us-west-2.compute.amazonaws.com # your EC2 hostname
  User ubuntu
  IdentitiesOnly yes
- IdentityFile ~/.ssh/pov.pem
+ IdentityFile ~/.ssh/ec2.pem
 ```
 
 * Check that ssh works:
 
+  You should be able to login to the instance without entering a password.
+
 ```bash
 $ ssh ec2
-...
 ```
 
 #### Setup POV-Ray, ffmpeg, youtube-upload
 
-* ...
+```bash
+ubuntu@ec2~$ sudo apt-get -y install make povray ...
+```
 
-#### Upload your first POV-Ray scene and start the rendering process
+#### Upload your first POV-Ray scene to the EC2 instance and start the rendering process
 
-* ...
+* To be written..
+
+#### Upload your first POV-Ray movie to YouTube:
+
+* To be written..
