@@ -55,7 +55,7 @@ make -j $(nproc)
 ```bash
 sudo apt -y install libbullet-dev libassimp-dev lua5.2 libluabind-dev
 sudo apt -y install libqglviewer-dev freeglut3-dev libglew-dev qt5-default
-sudo apt -y install openscad # optional
+sudo apt -y install openscad # optional but recommended
 ```
 Library versions:
 ```
