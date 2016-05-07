@@ -1,4 +1,4 @@
-## Setup EC2 instance with Ubuntu 14.04 LTS and make it accessible via SSH
+### Setup EC2 instance with Ubuntu 14.04 LTS and make it accessible via SSH
 
 First step is to setup an Amazon EC2 instance with Ubuntu 14.04 LTS:
 
@@ -8,10 +8,10 @@ First step is to setup an Amazon EC2 instance with Ubuntu 14.04 LTS:
 
 * ...
 
-## Setup POV-Ray, ffmpeg, youtube-upload
+### Setup POV-Ray, ffmpeg, youtube-upload
 
 * ...
 
-## Upload your first POV-Ray scene and start the rendering process
+### Upload your first POV-Ray scene and start the rendering process
 
 * ...
