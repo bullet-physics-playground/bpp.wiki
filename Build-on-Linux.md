@@ -41,6 +41,7 @@ libqglviewer-dev  2.5.0+dfsg-1
 qt5-default       5.2.1+dfsg-1
 ```
 
+Build and run BPP:
 ```bash
 sudo apt -y install git
 git clone https://github.com/bullet-physics-playground/bpp
@@ -72,6 +73,7 @@ qt5-default       5.5.1+dfsg-1
 openscad        2015.03-1+df
 ```
 
+Build and run BPP:
 ```bash
 sudo apt -y install git
 git clone https://github.com/bullet-physics-playground/bpp
