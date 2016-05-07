@@ -41,6 +41,8 @@ libqglviewer-dev  2.5.0+dfsg-1
 qt5-default       5.2.1+dfsg-1
 ```
 
+Optional but recommended: Install OpenSCAD from http://www.openscad.org/downloads.html#snapshots
+
 Build and run BPP:
 ```bash
 sudo apt -y install git
@@ -50,8 +52,6 @@ QT_SELECT=qt5 qmake
 make -j $(nproc)
 ./bpp
 ```
-
-Install a more up-to-date version of OpenSCAD, see http://www.openscad.org/downloads.html#snapshots (optional but recommended).
 
 ## Ubuntu 16.04
 
