@@ -40,11 +40,9 @@ To create a dedicated EC2 instance for POV-Ray 3.7 with Ubuntu 14.04 LTS:
 $ chmod 400 ~/.ssh/ec2.pem
 ```
 
-* Add to your ~/ssh/config the following lines:
+* Add to your ```~/ssh/config``` the following lines:
 
 ```bash
-$ tail -n 7 ~/.ssh/config
-
 Host ec2
  Hostname ec2-52-25-43-224.us-west-2.compute.amazonaws.com # your EC2 hostname
  User ubuntu
