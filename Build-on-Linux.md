@@ -50,6 +50,8 @@ make -j $(nproc)
 ./bpp
 ```
 
+Install a more up-to-date version of OpenSCAD, see http://www.openscad.org/downloads.html#snapshots (optional but recommended).
+
 ## Ubuntu 16.04
 
 ```bash
