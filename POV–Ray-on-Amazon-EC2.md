@@ -62,7 +62,7 @@ $ ssh ec2
 ubuntu@ec2~$ sudo apt-get -y install htop screen make povray
 ```
 
-#### Render your first POV-Ray movie to the EC2
+#### Render your first POV-Ray movie on EC2
 
 * Upload the ```00-hello``` POV-Ray scene files exported with BPP to EC2:
 
