@@ -111,5 +111,6 @@ $ make youtube-up-loop
 ```
 
 Please post your results at:
+* https://www.reddit.com/r/povray
 * http://news.povray.org/povray.animations
 * https://plus.google.com/communities/118046861018657351607
