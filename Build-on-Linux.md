@@ -99,4 +99,4 @@ make -j $(nproc)
 
 ## OpenSUSE 12.1
 
-* [This link](https://jholsenback.wordpress.com/2012/11/28/installing-koppis-bullet-physics-playground) refers to the install instructions of older, Qt4 based version of BPP.
+* [This link](https://jholsenback.wordpress.com/2012/11/28/installing-koppis-bullet-physics-playground) refers to the install instructions of an older, Qt4 based version of BPP.
