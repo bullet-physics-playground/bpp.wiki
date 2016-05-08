@@ -41,7 +41,13 @@ libqglviewer-dev  2.5.0+dfsg-1
 qt5-default       5.2.1+dfsg-1
 ```
 
-Optional but recommended: Install OpenSCAD from http://www.openscad.org/downloads.html#snapshots
+Optional but recommended run-time dependencies:
+* OpenSCAD from http://www.openscad.org/downloads.html#snapshots
+* POV-Ray  from http://www.povray.org
+
+```bash
+sudo apt -y install openscad povray povray-examples
+```
 
 Build and run BPP:
 ```bash
@@ -58,8 +64,8 @@ make -j $(nproc)
 ```bash
 sudo apt -y install libbullet-dev libassimp-dev lua5.2 libluabind-dev
 sudo apt -y install libqglviewer-dev freeglut3-dev libglew-dev qt5-default
-sudo apt -y install openscad # optional but recommended
 ```
+
 Library versions:
 ```
 libassimp-dev       3.2~dfsg-3
@@ -71,6 +77,14 @@ freeglut3-dev     2.8.1-2
 libglew-dev      1.13.0-2
 qt5-default       5.5.1+dfsg-1
 openscad        2015.03-1+df
+```
+
+Optional but recommended run-time dependencies:
+* OpenSCAD from http://www.openscad.org/downloads.html#snapshots
+* POV-Ray  from http://www.povray.org
+
+```bash
+sudo apt -y install openscad povray povray-examples
 ```
 
 Build and run BPP:
