@@ -110,4 +110,7 @@ or upload ```00-hello-loop.mkv``` to YouTube:
 $ make youtube-up-loop
 ```
 
-Please post your results at http://news.povray.org/povray.animations
+Please post your results at
+
+* http://news.povray.org/povray.animations
+* https://plus.google.com/communities/118046861018657351607
