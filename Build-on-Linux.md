@@ -5,7 +5,7 @@ sudo apt -y install libbullet-dev libassimp-dev lua5.2 libluabind-dev
 sudo apt -y install freeglut3-dev libglew-dev qt5-default
 ```
 
-On [Debian/Jessie](https://packages.debian.org/jessie/libqglviewer-dev) and on [Ubuntu 14.04](http://packages.ubuntu.com/trusty/libqglviewer-dev) the package libqglviewer-dev is linked against Qt4 , bpp needs a version of libqglviewer linked against Qt5:
+On [Debian/Jessie](https://packages.debian.org/jessie/libqglviewer-dev) and on [Ubuntu 14.04](http://packages.ubuntu.com/trusty/libqglviewer-dev) the package libqglviewer-dev is linked against Qt4 , BPP needs a version of libqglviewer linked against Qt5:
 ```bash
 # this will break other apps that require the libqglviewer Debian package linked against Qt4
 sudo apt remove --purge libqglviewer*
