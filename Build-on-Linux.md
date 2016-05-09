@@ -11,7 +11,7 @@ On [Debian/Jessie](https://packages.debian.org/jessie/libqglviewer-dev) and on [
 sudo apt remove --purge libqglviewer*
 sudo apt-get install devscripts
 apt-get source libqglviewer-dev
-cd libqglviewer-2.5.3*
+cd libqglviewer-2.*
 QT_SELECT=qt5 qmake
 make -j $(nproc)
 sudo make install
