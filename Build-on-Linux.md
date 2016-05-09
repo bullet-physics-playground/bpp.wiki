@@ -42,7 +42,23 @@ qt5-default       5.2.1+dfsg-1
 ```
 
 Optional but recommended run-time dependencies:
+
 * OpenSCAD from http://www.openscad.org/downloads.html#snapshots
+
+```bash
+wget -qO - http://files.openscad.org/OBS-Repository-Key.pub | sudo apt-key add -
+sudo nano /etc/apt/sources.list.d/openscad.list
+```
+
+```ini
+deb http://download.opensuse.org/repositories/home:/t-paul/xUbuntu_14.04/ ./
+```
+
+```bash
+sudo apt update
+sudo apt install openscad-nightly
+```
+
 * POV-Ray  from http://www.povray.org
 
 ```bash
