@@ -135,6 +135,16 @@ make -j $(nproc)
 sudo make install
 ```
 
+* Install [boost](http://www.boost.org):
+
+  http://software.opensuse.org/download.html?project=openSUSE%3A13.2&package=boost
+
+* Install [luabind](http://www.rasterbar.com/products/luabind.html):
+```bash
+sudo zypper install automake boost-bjam cmake libtool
+WIP...
+```
+
 * Build and run BPP
 
 ```bash
