@@ -116,3 +116,22 @@ make -j $(nproc)
 ## OpenSUSE 12.1
 
 * [This link](https://jholsenback.wordpress.com/2012/11/28/installing-koppis-bullet-physics-playground) refers to the install instructions of an older, Qt4 based version of BPP.
+
+## OpenSUSE 13.2
+
+* Install Qt Creator:
+```bash
+sudo zypper install qt-creator glew-devel
+```
+
+* Install [libQGLViewer](http://libqglviewer.com)
+```bash
+wget -c http://libqglviewer.com/src/libQGLViewer-2.6.3.tar.gz
+tar xvf libQGLViewer-2.6.3.tar.gz
+cd libQGLViewer-2*
+qmake
+make -j $(nproc)
+sudo make install
+```
+
+* Install ...
