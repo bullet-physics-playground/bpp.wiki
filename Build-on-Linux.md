@@ -1,7 +1,7 @@
 ## Debian/Jessie, Ubuntu 14.04
 
 ```bash
-sudo apt -y install libbullet-dev libassimp-dev lua5.2 libluabind-dev
+sudo apt -y install libbullet-dev libassimp-dev lua5.2-dev libluabind-dev
 sudo apt -y install freeglut3-dev libglew-dev qt5-default
 ```
 
@@ -78,7 +78,7 @@ make -j $(nproc)
 ## Ubuntu 16.04
 
 ```bash
-sudo apt -y install libbullet-dev libassimp-dev lua5.2 libluabind-dev
+sudo apt -y install libbullet-dev libassimp-dev lua5.2-dev libluabind-dev
 sudo apt -y install libqglviewer-dev freeglut3-dev libglew-dev qt5-default
 ```
 
