@@ -141,7 +141,7 @@ sudo make install
 
 * Install boost-bjam:
 ```bash
-sudo zypper install boost-bjam
+sudo zypper install boost-bjam boost-devel
 ```
 
 * Install [luabind](http://www.rasterbar.com/products/luabind.html):
