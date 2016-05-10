@@ -119,12 +119,13 @@ make -j $(nproc)
 
 ## OpenSUSE 13.2
 
-* Install Qt Creator:
+* Install with Zypper:
 ```bash
-sudo zypper install qt-creator glew-devel
+sudo zypper install qt-creator freeglut-devel glew glew-devel lua lua-devel
+sudo zypper install ..
 ```
 
-* Install [libQGLViewer](http://libqglviewer.com)
+* Install [libQGLViewer](http://libqglviewer.com):
 ```bash
 wget -c http://libqglviewer.com/src/libQGLViewer-2.6.3.tar.gz
 tar xvf libQGLViewer-2.6.3.tar.gz
