@@ -122,7 +122,7 @@ make -j $(nproc)
 * Install with Zypper:
 ```bash
 sudo zypper install qt-creator freeglut-devel glew glew-devel lua lua-devel
-sudo zypper install ..
+sudo zypper install libbullet-devel
 ```
 
 * Install [libQGLViewer](http://libqglviewer.com):
