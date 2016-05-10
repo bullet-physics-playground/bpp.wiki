@@ -139,6 +139,11 @@ sudo make install
 
   http://software.opensuse.org/download.html?project=openSUSE%3A13.2&package=boost
 
+* Install boost-bjam:
+```bash
+sudo zypper install boost-bjam
+```
+
 * Install [luabind](http://www.rasterbar.com/products/luabind.html):
 ```bash
 sudo zypper install automake boost-bjam cmake libtool
