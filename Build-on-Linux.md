@@ -135,4 +135,13 @@ make -j $(nproc)
 sudo make install
 ```
 
-* Install ...
+* Build and run BPP
+
+```bash
+sudo zypper install git-core
+git clone https://github.com/bullet-physics-playground/bpp
+cd bpp
+qmake
+make -j $(nproc)
+./bpp
+```
