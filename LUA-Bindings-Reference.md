@@ -7,4 +7,9 @@ Base class [Object](https://github.com/bullet-physics-playground/bpp/blob/master
 * [Cube](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cube.cpp#L57-L65)
 * [Plane](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/plane.cpp#L56-L67)
 
-...
+Base class [Mesh](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/mesh.cpp#L123-L128) derived classes:
+* [OpenSCAD](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/openscad.cpp#L88-L93)
+
+#### Bullet Physics bindings
+
+See [src/wrapper/lua_bullet.cpp](https://github.com/bullet-physics-playground/bpp/blob/master/src/wrapper/lua_bullet.cpp)
