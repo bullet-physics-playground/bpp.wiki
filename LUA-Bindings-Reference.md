@@ -8,4 +8,5 @@ Derived classes:
 * [Sphere](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/sphere.cpp#L57-L65)
 * [Cube](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cube.cpp#L57-L65)
 * [Plane](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/plane.cpp#L56-L67)
+
 ...
