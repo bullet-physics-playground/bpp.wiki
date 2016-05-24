@@ -1,7 +1,7 @@
 * Install with Zypper:
 ```bash
-sudo zypper install qt-creator freeglut-devel glew glew-devel lua lua-devel
-sudo zypper install libbullet-devel
+sudo zypper install qt-creator freeglut-devel glew glew-devel lua lua-devel \
+                    libbullet-devel
 ```
 
 * Install [libQGLViewer](http://libqglviewer.com):
