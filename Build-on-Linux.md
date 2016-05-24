@@ -38,7 +38,7 @@ Library versions on Ubuntu 14.04:
 ```
 libassimp-dev       3.0~dfsg-2
 libbullet-dev      2.81-rev2613
-XXX lua5.1 or lua5.2 ?
+lua5.2            5.2.3-1
 libluabind-dev    0.9.1+dfsg-8
 freeglut3-dev     2.8.1-1
 libglew-dev      1.10.0-3
