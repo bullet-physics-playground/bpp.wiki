@@ -1,5 +1,5 @@
 ```bash
-sudo apt -y install libbullet-dev libassimp-dev lua5.2-dev libluabind-dev \
+sudo apt -y install libbullet-dev libassimp-dev lua5.2-dev libluabind-dev  \
                     libqglviewer-dev freeglut3-dev libglew-dev qt5-default \
                     git
 ```
@@ -46,7 +46,14 @@ For development Qt Creator is recommended:
 sudo apt -y install qtcreator
 ```
 
-Build and run BPP:
+Build and run BPP within Qt Creator:
+```bash
+git clone https://github.com/bullet-physics-playground/bpp --depth=1
+cd bpp
+qtcreator bpp.pro
+```
+
+Build and run BPP from command-line:
 ```bash
 git clone https://github.com/bullet-physics-playground/bpp --depth=1
 cd bpp
