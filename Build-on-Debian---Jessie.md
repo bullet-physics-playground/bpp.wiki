@@ -3,11 +3,6 @@ sudo apt -y install libbullet-dev libassimp-dev lua5.2-dev libluabind-dev \
                     freeglut3-dev libglew-dev qt5-default git
 ```
 
-For development Qt Creator is recommended:
-```bash
-sudo apt -y install qtcreator
-```
-
 On [Debian/Jessie](https://packages.debian.org/jessie/libqglviewer-dev) the package libqglviewer-dev is linked against Qt4 , BPP needs a version of libqglviewer linked against Qt5:
 ```bash
 # this will break other apps that require the libqglviewer Debian package linked against Qt4
