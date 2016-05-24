@@ -1,6 +1,7 @@
 ```bash
 sudo apt -y install libbullet-dev libassimp-dev lua5.2-dev libluabind-dev \
-                    libqglviewer-dev freeglut3-dev libglew-dev qt5-default
+                    libqglviewer-dev freeglut3-dev libglew-dev qt5-default \
+                    git
 ```
 
 Library versions:
@@ -47,7 +48,6 @@ sudo apt -y install qtcreator
 
 Build and run BPP:
 ```bash
-sudo apt -y install git
 git clone https://github.com/bullet-physics-playground/bpp --depth=1
 cd bpp
 QT_SELECT=qt5 qmake
