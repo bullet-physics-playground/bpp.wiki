@@ -56,9 +56,20 @@ sudo apt install openscad-nightly
 sudo apt -y install openscad povray povray-examples
 ```
 
-Build and run BPP:
+For development Qt Creator is recommended:
 ```bash
-sudo apt -y install git
+sudo apt -y install qtcreator
+```
+
+Build and run BPP within Qt Creator:
+```bash
+git clone https://github.com/bullet-physics-playground/bpp --depth=1
+cd bpp
+qtcreator bpp.pro
+```
+
+Build and run BPP from command-line:
+```bash
 git clone https://github.com/bullet-physics-playground/bpp --depth=1
 cd bpp
 QT_SELECT=qt5 qmake
