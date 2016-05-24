@@ -20,3 +20,7 @@ v:add(s)
 v.cam.pos  = btVector3(100,100,100)   -- cam position
 v.cam.look = btVector3(0,5,0)         -- cam location
 ```
+
+### Basic demos
+
+See https://github.com/bullet-physics-playground/bpp/tree/master/demo#contents
