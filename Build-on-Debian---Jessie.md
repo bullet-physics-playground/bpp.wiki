@@ -42,7 +42,7 @@ sudo nano /etc/apt/sources.list.d/openscad.list
 ```
 
 ```ini
-deb http://download.opensuse.org/repositories/home:/t-paul/xUbuntu_14.04/ ./
+deb http://download.opensuse.org/repositories/home:/t-paul/Debian_8.0/ ./
 ```
 
 ```bash
