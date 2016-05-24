@@ -68,7 +68,7 @@ sudo apt -y install openscad povray povray-examples
 Build and run BPP:
 ```bash
 sudo apt -y install git
-git clone https://github.com/bullet-physics-playground/bpp
+git clone https://github.com/bullet-physics-playground/bpp --depth=1
 cd bpp
 QT_SELECT=qt5 qmake
 make -j $(nproc)
@@ -106,7 +106,7 @@ sudo apt -y install openscad povray povray-examples
 Build and run BPP:
 ```bash
 sudo apt -y install git
-git clone https://github.com/bullet-physics-playground/bpp
+git clone https://github.com/bullet-physics-playground/bpp --depth=1
 cd bpp
 QT_SELECT=qt5 qmake
 make -j $(nproc)
@@ -154,7 +154,7 @@ WIP...
 
 ```bash
 sudo zypper install git-core
-git clone https://github.com/bullet-physics-playground/bpp
+git clone https://github.com/bullet-physics-playground/bpp --depth=1
 cd bpp
 qmake
 make -j $(nproc)
