@@ -1,8 +1,8 @@
 ## Debian/Jessie, Ubuntu 14.04
 
 ```bash
-sudo apt -y install libbullet-dev libassimp-dev lua5.2-dev libluabind-dev
-sudo apt -y install freeglut3-dev libglew-dev qt5-default
+sudo apt -y install libbullet-dev libassimp-dev lua5.2-dev libluabind-dev \
+                    freeglut3-dev libglew-dev qt5-default
 ```
 
 On [Debian/Jessie](https://packages.debian.org/jessie/libqglviewer-dev) and on [Ubuntu 14.04](http://packages.ubuntu.com/trusty/libqglviewer-dev) the package libqglviewer-dev is linked against Qt4 , BPP needs a version of libqglviewer linked against Qt5:
@@ -78,8 +78,8 @@ make -j $(nproc)
 ## Ubuntu 16.04
 
 ```bash
-sudo apt -y install libbullet-dev libassimp-dev lua5.2-dev libluabind-dev
-sudo apt -y install libqglviewer-dev freeglut3-dev libglew-dev qt5-default
+sudo apt -y install libbullet-dev libassimp-dev lua5.2-dev libluabind-dev \
+                    libqglviewer-dev freeglut3-dev libglew-dev qt5-default
 ```
 
 Library versions:
