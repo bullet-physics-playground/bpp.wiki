@@ -19,7 +19,7 @@ Library versions on Debian/Jessie:
 ```
 libassimp-dev      3.0~dfsg-3
 libbullet-dev     2.82-r2704+d
-XXX lua5.1 or lua5.2?
+lua5.2           5.2.3-1.1
 libluabind-dev   0.9.1+dfsg-9
 freeglut3-dev    2.8.1-2
 libglew-dev     1.10.0-3
