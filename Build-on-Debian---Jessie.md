@@ -48,7 +48,7 @@ sudo apt install openscad-nightly
 * POV-Ray  from http://www.povray.org
 
 ```bash
-sudo apt -y install openscad povray povray-examples
+sudo apt -y install povray povray-examples
 ```
 
 For development Qt Creator is recommended:
