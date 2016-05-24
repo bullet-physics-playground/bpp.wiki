@@ -1,7 +1,7 @@
 #### a Plane
 
 ```lua
-p = Plane(0,1,0,0,100)   -- 0,1,0 - normal "up" vector, 0 mass, 100 units (for OpenGL preview)
+p = Plane(0,1,0,0,100)   -- <x,y,z> up vector, mass, dim (for OpenGL preview)
 p.col = "#ff0000"        -- red color
 v:add(p)                 -- add it to the view
 ```
