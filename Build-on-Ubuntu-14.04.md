@@ -12,7 +12,7 @@ On [Ubuntu 14.04](http://packages.ubuntu.com/trusty/libqglviewer-dev) the packag
 ```bash
 # this will break other apps that require the libqglviewer Debian package linked against Qt4
 sudo apt remove --purge libqglviewer*
-sudo apt-get install devscripts qttools5-dev-tools
+sudo apt-get install devscripts qttools5-dev qttools5-dev-tools
 apt-get source libqglviewer-dev
 cd libqglviewer-2.*
 QT_SELECT=qt5 qmake
