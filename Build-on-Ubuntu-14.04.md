@@ -1,5 +1,5 @@
 ```bash
-sudo apt -y install libbullet-dev libassimp-dev liblua5.1-dev libluabind-dev \
+sudo apt -y install libbullet-dev libassimp-dev liblua5.2-dev libluabind-dev \
                     freeglut3-dev libglew-dev qt5-default git
 ```
 
@@ -24,7 +24,7 @@ Library versions on Ubuntu 14.04:
 ```
 libassimp-dev       3.0~dfsg-2
 libbullet-dev      2.81-rev2613
-liblua5.1-dev     5.1.5-5ubuntu0.1
+liblua5.2-dev   5.1.5-5ubuntu0.1
 libluabind-dev    0.9.1+dfsg-8
 freeglut3-dev     2.8.1-1
 libglew-dev      1.10.0-3
