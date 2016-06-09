@@ -25,6 +25,6 @@ v.cam.look = btVector3(0,5,0)         -- cam location
 
 See https://github.com/bullet-physics-playground/bpp/tree/master/demo#contents
 
-### Lua Newbies
+### Lua newbies
 
 * [Learn Lua in 15 minutes](http://tylerneylon.com/a/learn-lua/)
