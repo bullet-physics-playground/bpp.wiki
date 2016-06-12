@@ -1,20 +1,21 @@
-#### a Plane
+#### a white x-z plane
 
 ```lua
 p = Plane(0,1,0,0,100)   -- <x,y,z> up vector, mass, dim (for OpenGL preview)
-p.col = "#ff0000"        -- red color
+p.col = "#fff"           -- white color
 v:add(p)                 -- add it to the view
 ```
 
-#### a Sphere
+#### a red sphere
 
 ```lua
-s = Sphere(1,10)           -- 1 diameter, 10 mass
+s = Sphere(1,10)           -- 2 diameter, 10 mass
+s.col = "red"
 s.pos = btVector3(0,10,0)  -- position the sphere 10 units above the plane
 v:add(s)
 ```
 
-#### a Camera
+#### a camera
 
 ```lua
 v.cam.pos  = btVector3(100,100,100)   -- cam position
@@ -22,6 +23,8 @@ v.cam.look = btVector3(0,5,0)         -- cam location
 ```
 
 ### A sphere bounces on a plane surface
+
+* You can run bpp from the command-line and forward the output of the Lua script to gnuplot:
 
 ```bash
 $ bpp -n 200 -f demo/basic/00-hello-cmdline.lua | gnuplot -e "set terminal dumb; plot for[col=3:3] '/dev/stdin' using 1:col title columnheader(col) with lines"
@@ -47,6 +50,15 @@ $ bpp -n 200 -f demo/basic/00-hello-cmdline.lua | gnuplot -e "set terminal dumb;
      +      +    * +      +      +**    +      **     +   ** ***************
    0 ++-----+------+------+------+------+------+------+------+------+-----++
      0      20     40     60     80    100    120    140    160    180    200
+```
+
+* To export and render and display a 200 frames animation of the above scene with POV-Ray, run:
+```bash
+$ ./bpp -f demo/basic/00-hello-cmdline.lua -n 200 -e
+$ cd export/00-hello-cmdline
+$ povray +d 00-hello-cmdline.ini[720p] # see 00-hello-cmdline.ini for other resolution presets
+$ ffmpeg -y -framerate 25 -pattern_type glob -i '*.png' -c:v libx264 -preset veryslow -qp 0 -r 25 -pix_fmt yuv420p 'anim.mkv'
+$ mplayer -fs -loop 0 anim.mkv
 ```
 
 ### Basic demos
