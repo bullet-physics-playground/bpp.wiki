@@ -63,14 +63,14 @@ $ cd export/00-hello-cmdline
 $ povray +d 00-hello-cmdline.ini[720p] # see 00-hello-cmdline.ini for other presets
 ```
 
-Create and display ```anim.mkv``` with [FFmpeg](https://ffmpeg.org/) and [MPlayer](http://www.mplayerhq.hu/design7/news.html):
+Create and display [```00-hello-cmdline.mkv```](https://www.youtube.com/watch?v=gGBJ_ExqB3w) with [FFmpeg](https://ffmpeg.org/) and [MPlayer](http://www.mplayerhq.hu/design7/news.html):
 ```bash
 $ ffmpeg -y -framerate 25 -pattern_type glob -i '*.png' -c:v libx264 -preset veryslow -qp 0 -r 25 -pix_fmt yuv420p 'anim.mkv'
 $ mplayer -fs -loop 0 anim.mkv
 ```
-Or, create ```anim.gif``` with [ImageMagick®](http://www.imagemagick.org/):
+Or, create ```00-hello-cmdline.gif``` with [ImageMagick®](http://www.imagemagick.org/):
 ```bash
-$ convert -delay 1 -limit memory 1GiB -loop 0 -layers optimize *.png anim.gif
+$ convert -delay 1 -limit memory 1GiB -loop 0 -layers optimize *.png 00-hello-cmdline.gif
 ```
 
 ### More basic demos
