@@ -1,9 +1,11 @@
-#### a white x-z plane
+A simple Bullet Physics Playground scene consists of a Lua script that defines the basic objects in the physics world. See [demo/basic/00-hello-cmdline.lua](https://github.com/bullet-physics-playground/bpp/blob/master/demo/basic/00-hello-cmdline.lua) to get started:
+
+#### a white plane in the x-z dimension
 
 ```lua
 p = Plane(0,1,0,0,100)   -- <x,y,z> up vector, mass, dim (for OpenGL preview)
 p.col = "#fff"           -- white color
-v:add(p)                 -- add it to the view
+v:add(p)                 -- add it to the bpp view
 ```
 
 #### a red sphere
@@ -22,7 +24,7 @@ v.cam.pos  = btVector3(100,100,100)   -- cam position
 v.cam.look = btVector3(0,5,0)         -- cam location
 ```
 
-### A sphere bounces on a plane surface
+### Command-line usage
 
 * You can run bpp from the command-line and forward the output of the Lua script to gnuplot:
 
@@ -52,7 +54,7 @@ $ bpp -n 200 -f demo/basic/00-hello-cmdline.lua | gnuplot -e "set terminal dumb;
      0      20     40     60     80    100    120    140    160    180    200
 ```
 
-* To export and render and display a 200 frames animation of the above scene with POV-Ray, run:
+* To export, render and display a 200 frames animation of the above scene with POV-Ray, run:
 ```bash
 $ bpp -f demo/basic/00-hello-cmdline.lua -n 200 -e
 $ cd export/00-hello-cmdline
@@ -61,10 +63,10 @@ $ ffmpeg -y -framerate 25 -pattern_type glob -i '*.png' -c:v libx264 -preset ver
 $ mplayer -fs -loop 0 anim.mkv
 ```
 
-### Basic demos
+### More basic demos
 
-See https://github.com/bullet-physics-playground/bpp/tree/master/demo#contents
+* See https://github.com/bullet-physics-playground/bpp/tree/master/demo#contents
 
-### Lua newbies
+### Lua for newbies
 
 * [Learn Lua in 15 minutes](http://tylerneylon.com/a/learn-lua/)
