@@ -74,7 +74,7 @@ Registered classes:
 bpp -f demo/basic/00-luabind.lua
 ```
 
-#### To get a function and properties listing of the class Cam, run
+#### To get listing of all functions and properties of the class ```Cam```, run
 
 ```bash
 bpp -f demo/basic/00-luabind.lua -l "info(Cam())"
