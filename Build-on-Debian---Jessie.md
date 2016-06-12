@@ -7,7 +7,7 @@ On [Debian/Jessie](https://packages.debian.org/jessie/libqglviewer-dev) the pack
 ```bash
 # this will break other apps that require the libqglviewer Debian package linked against Qt4
 sudo apt remove --purge libqglviewer*
-sudo apt-get install devscripts qttools5-dev-tools
+sudo apt-get install devscripts qttools5-dev-tools qttools5-dev
 apt-get source libqglviewer-dev
 cd libqglviewer-2.*
 QT_SELECT=qt5 qmake
