@@ -67,3 +67,15 @@ Registered classes:
  * btPolyhedralConvexAabbCachingShape
  * btRigidBodyConstructionInfo
  * btVehicleTuning
+
+#### To get a listing of all registered classes, run
+
+```bash
+bpp -f demo/basic/00-luabind.lua
+```
+
+#### To get a function and properties listing of the class Cam, run
+
+```bash
+bpp -f demo/basic/00-luabind.lua -l "info(Cam())"
+```
