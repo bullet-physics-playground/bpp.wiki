@@ -60,7 +60,7 @@ $ bpp -n 200 -f demo/basic/00-hello-cmdline.lua | gnuplot -e "set terminal dumb;
 ```bash
 $ bpp -f demo/basic/00-hello-cmdline.lua -n 200 -e
 $ cd export/00-hello-cmdline
-$ povray +d 00-hello-cmdline.ini[720p] # see 00-hello-cmdline.ini for other resolution presets
+$ povray +d 00-hello-cmdline.ini[720p] # see 00-hello-cmdline.ini for other presets
 ```
 
 Create and display ```anim.mkv``` with [FFmpeg](https://ffmpeg.org/) and [MPlayer](http://www.mplayerhq.hu/design7/news.html):
