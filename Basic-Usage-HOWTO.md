@@ -59,8 +59,16 @@ $ bpp -n 200 -f demo/basic/00-hello-cmdline.lua | gnuplot -e "set terminal dumb;
 $ bpp -f demo/basic/00-hello-cmdline.lua -n 200 -e
 $ cd export/00-hello-cmdline
 $ povray +d 00-hello-cmdline.ini[720p] # see 00-hello-cmdline.ini for other resolution presets
+```
+
+Create and display ```anim.mkv``` with [FFmpeg](https://ffmpeg.org/) and [MPlayer](http://www.mplayerhq.hu/design7/news.html):
+```bash
 $ ffmpeg -y -framerate 25 -pattern_type glob -i '*.png' -c:v libx264 -preset veryslow -qp 0 -r 25 -pix_fmt yuv420p 'anim.mkv'
 $ mplayer -fs -loop 0 anim.mkv
+```
+Or, create ```anim.gif``` with [ImageMagick®](http://www.imagemagick.org/):
+```bash
+$ convert -delay 1 -limit memory 1GiB -loop 0 -layers optimize *.png anim.gif
 ```
 
 ### More basic demos
