@@ -54,7 +54,7 @@ $ bpp -n 200 -f demo/basic/00-hello-cmdline.lua | gnuplot -e "set terminal dumb;
 
 * To export and render and display a 200 frames animation of the above scene with POV-Ray, run:
 ```bash
-$ ./bpp -f demo/basic/00-hello-cmdline.lua -n 200 -e
+$ bpp -f demo/basic/00-hello-cmdline.lua -n 200 -e
 $ cd export/00-hello-cmdline
 $ povray +d 00-hello-cmdline.ini[720p] # see 00-hello-cmdline.ini for other resolution presets
 $ ffmpeg -y -framerate 25 -pattern_type glob -i '*.png' -c:v libx264 -preset veryslow -qp 0 -r 25 -pix_fmt yuv420p 'anim.mkv'
