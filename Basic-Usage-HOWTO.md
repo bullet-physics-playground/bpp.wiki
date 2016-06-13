@@ -75,6 +75,4 @@ $ convert -delay 1 -limit memory 1GiB -loop 0 -layers optimize *.png 00-hello-cm
 
 ### What's next?
 
-* For more demos, see [bpp/demo](https://github.com/bullet-physics-playground/bpp/tree/master/demo)
-* See the [LUA-Bindings-Reference](LUA-Bindings-Reference) for all Lua classes, properties and functions inside bpp
-* [Learn Lua in 15 minutes](http://tylerneylon.com/a/learn-lua/)
+* For more demos, see [bpp/demo](https://github.com/bullet-physics-playground/bpp/tree/master/demo). Read the [LUA-Bindings-Reference](LUA-Bindings-Reference) for all Lua classes, properties and functions available inside bpp. [Learn Lua in 15 minutes](http://tylerneylon.com/a/learn-lua/).
