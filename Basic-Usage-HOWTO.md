@@ -73,10 +73,8 @@ Or, create [```00-hello-cmdline.gif```](00-hello-cmdline.gif) with [ImageMagickÂ
 $ convert -delay 1 -limit memory 1GiB -loop 0 -layers optimize *.png 00-hello-cmdline.gif
 ```
 
-### More basic demos
+### What's next?
 
-* See https://github.com/bullet-physics-playground/bpp/tree/master/demo#contents
-
-### Lua for newbies
-
+* For more demos, see [bpp/demo](https://github.com/bullet-physics-playground/bpp/tree/master/demo)
+* See the [LUA-Bindings-Reference](LUA-Bindings-Reference) for all Lua classes, properties and functions inside bpp
 * [Learn Lua in 15 minutes](http://tylerneylon.com/a/learn-lua/)
