@@ -7,7 +7,7 @@ To be written. Feel free to improve, as I do not have a Windows PC. – [@koppi]
 ```bash
 git clone https://github.com/mxe/mxe.git
 cd mxe
-make qt lua luabind
+make qt lua luabind bullet assimp
 ```
 
 More to be written..
