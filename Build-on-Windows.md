@@ -1,18 +1,14 @@
-To be written. Feel free to improve, as I do not have a Windows PC. – [@koppi](https://github.com/koppi)
-
-### Cross-build a Windows Executable on a Linux host
-
-* See http://stackoverflow.com/a/25318892 / http://mxe.cc/
+The native Windows build is complicated and error-prone. As of 2016-06 the preferred way by [@koppi](https://github.com/koppi) to build bpp for Windows is to cross-compile bpp using [mxe](http://mxe.cc/):
 
 ```bash
 cd /opt
 git clone https://github.com/mxe/mxe.git
 cd mxe
 export PATH=`pwd`/usr/bin/:$PATH
-make MXE_TARGETS='i686-w64-mingw32.shared' qt lua luabind bullet assimp freeglut
+make MXE_TARGETS='i686-w64-mingw32.shared' qt5 lua luabind bullet assimp freeglut
 ```
 
-* Download and build libQGLViewer
+Download and build libQGLViewer:
 ```bash
 git clone https://github.com/GillesDebunne/libQGLViewer
 cd libQGLViewer
@@ -20,4 +16,4 @@ cd libQGLViewer
 make
 ```
 
-More to be written..
+More to be written.
