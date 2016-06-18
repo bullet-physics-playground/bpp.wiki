@@ -12,7 +12,7 @@ Download and build libQGLViewer:
 ```bash
 git clone https://github.com/GillesDebunne/libQGLViewer
 cd libQGLViewer
-/opt/mxe/usr/i686-w64-mingw32.shared/qt/bin/qmake
+/opt/mxe/usr/i686-w64-mingw32.shared/qt5/bin/qmake
 make
 ```
 
