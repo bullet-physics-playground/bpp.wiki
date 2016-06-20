@@ -1,6 +1,6 @@
 ```bash
 sudo apt -y install libbullet-dev libassimp-dev liblua5.2-dev libluabind-dev \
-                    freeglut3-dev libglew-dev qt5-default git
+                    freeglut3-dev libglew-dev qt5-default git g++
 ```
 
 For development Qt Creator is recommended:
