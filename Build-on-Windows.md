@@ -16,4 +16,6 @@ cd libQGLViewer
 make
 ```
 
+As of 2016-06-20 the build process is stuck at https://github.com/GillesDebunne/libQGLViewer/issues/28
+
 More to be written.
