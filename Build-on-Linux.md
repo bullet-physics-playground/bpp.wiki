@@ -11,6 +11,10 @@
 
 * [Build on Fedora 23](Build-on-Fedora-23)
 
+## Mint
+
+* [Build on Mint 17.3](Build-on-Mint-17.3)
+
 ## OpenSUSE
 
 * [Build on OpenSUSE 13.2](Build-on-OpenSUSE-13.2)
