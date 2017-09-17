@@ -32,7 +32,7 @@ deb http://download.opensuse.org/repositories/home:/t-paul/xUbuntu_16.04/ ./
 
 ```bash
 sudo apt update
-sudo apt install openscad-nightly
+sudo apt -y install openscad-nightly
 ```
 
 * POV-Ray from http://www.povray.org
