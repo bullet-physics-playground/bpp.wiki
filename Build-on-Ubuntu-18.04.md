@@ -4,4 +4,47 @@ sudo apt -y install libbullet-dev libassimp-dev lua5.2-dev libluabind-dev  \
                     git g++
 ```
 
-more to be written ...
+Optional but recommended run-time dependencies:
+
+* OpenSCAD from http://www.openscad.org/downloads.html#snapshots
+
+```bash
+wget -qO - http://files.openscad.org/OBS-Repository-Key.pub | sudo apt-key add -
+sudo nano /etc/apt/sources.list.d/openscad.list
+```
+
+```ini
+deb http://download.opensuse.org/repositories/home:/t-paul/xUbuntu_18.04/ ./
+```
+
+```bash
+sudo apt update
+sudo apt -y install openscad-nightly
+```
+
+* POV-Ray from http://www.povray.org
+
+```bash
+sudo apt -y install povray povray-examples
+```
+
+For development Qt Creator is recommended:
+```bash
+sudo apt -y install qtcreator
+```
+
+Build and run BPP within Qt Creator:
+```bash
+git clone https://github.com/bullet-physics-playground/bpp --depth=1
+cd bpp
+qtcreator bpp.pro
+```
+
+Build and run BPP from command-line:
+```bash
+git clone https://github.com/bullet-physics-playground/bpp --depth=1
+cd bpp
+QT_SELECT=qt5 qmake
+make -j $(nproc)
+./bpp
+```
