@@ -4,4 +4,4 @@ sudo apt -y install libbullet-dev libassimp-dev liblua5.2-dev libluabind-dev  \
                     git g++
 ```
 
-The build on Ubuntu 20.04 compiles fine, but fails with an assertion, see issue #11 for that failing assertion in luabind.
+The build on Ubuntu 20.04 compiles fine, but fails to run with an assertion, see issue #11 for that failing assertion in luabind.
