@@ -4,8 +4,6 @@ sudo apt -y install libbullet-dev libassimp-dev liblua5.2-dev libluabind-dev  \
                     libsdl2-dev git g++
 ```
 
-The build on Ubuntu 20.04 compiles fine, but fails to run with an assertion, see [issue #11](https://github.com/bullet-physics-playground/bpp/issues/26) for that failing assertion in luabind.
-
 Optional but recommended run-time dependencies:
 
 * OpenSCAD from http://www.openscad.org/downloads.html#snapshots
