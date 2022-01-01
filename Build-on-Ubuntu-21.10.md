@@ -9,8 +9,16 @@ Optional but recommended run-time dependencies:
 
 ```bash
 wget -qO - http://files.openscad.org/OBS-Repository-Key.pub | sudo apt-key add -
+```
+
+```bash
 sudo nano /etc/apt/sources.list.d/openscad.list
 ```
+and add:
+```
+deb https://download.opensuse.org/repositories/home:/t-paul/xUbuntu_21.10/ ./
+```
+
 ```bash
 sudo apt update
 sudo apt -y install openscad-nightly
