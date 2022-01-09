@@ -6,8 +6,8 @@
 
 * [Build on Ubuntu 14.04](Build-on-Ubuntu-14.04) (deprecated)
 * [Build on Ubuntu 16.04](Build-on-Ubuntu-16.04) (deprecated)
-* [Build on Ubuntu 18.04](Build-on-Ubuntu-18.04) / Ubuntu 19.04 (deprecated)
-* [Build on Ubuntu 20.04](Build-on-Ubuntu-20.04) (recommended)
+* [Build on Ubuntu 18.04 / Ubuntu 19.04](Build-on-Ubuntu-18.04) (deprecated)
+* [Build on Ubuntu 20.04](Build-on-Ubuntu-20.04) (deprecated)
 * [Build on Ubuntu 21.10](Build-on-Ubuntu-21.10) (recommended)
 
 ## Fedora
