@@ -9,7 +9,6 @@ Optional but recommended run-time dependencies:
 * OpenSCAD from https://openscad.org
 
 ```bash
-sudo apt update
 sudo apt -y install openscad
 ```
 
