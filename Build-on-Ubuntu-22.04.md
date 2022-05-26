@@ -41,7 +41,9 @@ make -j $(nproc)
 
 Or build and install a Debian package:
 ```bash
-dpkg-buildpackage -uc -us
+apt -qq -y install -qq devscripts equivs
+mk-build-deps -i -s sudo -t "apt --yes --no-install-recommends"
+dpkg-buildpackage -b -rfakeroot -us -uc
 cd ..
 sudo dpkg -i bpp*.deb
 sudo apt -f install
