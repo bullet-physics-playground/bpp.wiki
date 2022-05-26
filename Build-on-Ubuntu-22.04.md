@@ -38,3 +38,11 @@ QT_SELECT=qt5 qmake
 make -j $(nproc)
 ./bpp
 ```
+
+Or build and install a Debian package:
+```bash
+dpkg-buildpackage -uc -us
+cd ..
+sudo dpkg -i bpp*.deb
+```
+and run from the Ubuntu program launcher (windows key + search, type "bpp").
