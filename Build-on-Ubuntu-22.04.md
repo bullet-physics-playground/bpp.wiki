@@ -46,4 +46,4 @@ cd ..
 sudo dpkg -i bpp*.deb
 sudo apt -f install
 ```
-and run from the Ubuntu program launcher (windows key + search, type "bpp").
+and run BPP from the Ubuntu program launcher (windows key + search, type "bpp").
