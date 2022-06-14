@@ -16,7 +16,7 @@ cd libQGLViewer
 make
 ```
 
-Download and build bullet
+Download and build bullet:
 
 ```bash
 apt-get source bullet # bullet_3.06+dfsg.orig.tar.xz
@@ -28,4 +28,14 @@ make
 make install
 ```
 
-WIP
+Download and build luabind:
+
+```bash
+apt-get source luabind # luabind-0.9.1+git20150823+dfsg
+```
+
+```bash
+cmake . -DCMAKE_TOOLCHAIN_FILE=/opt/mxe/usr/i686-w64-mingw32.shared/share/cmake/mxe-conf.cmake -DBUILD_SHARED_LIBS:BOOL=ON -Wno-dev . -G "Unix Makefiles"
+make
+make install
+```
