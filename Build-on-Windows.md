@@ -5,7 +5,7 @@ cd /opt
 git clone https://github.com/mxe/mxe.git
 cd mxe
 export PATH=`pwd`/usr/bin/:$PATH
-nice make MXE_TARGETS='i686-w64-mingw32.shared' qt5  QT5_BUILD_TYPE=-debug-and-release lua bullet assimp freeglut sdl2
+nice make MXE_TARGETS='i686-w64-mingw32.shared' qt5  QT5_BUILD_TYPE=-debug-and-release lua bullet assimp freeglut glew sdl2
 ```
 
 Download and build libQGLViewer:
