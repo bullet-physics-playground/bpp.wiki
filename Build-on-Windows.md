@@ -22,24 +22,10 @@ Download and build bullet
 apt-get source bullet # bullet_3.06+dfsg.orig.tar.xz
 ```
 
-See: https://pybullet.org/Bullet/phpBB3/viewtopic.php?t=8959 : add to ```CMakeLists.txt```:
-
-```
-# the name of the target operating system
-SET(CMAKE_SYSTEM_NAME Windows)
-
-# which compilers to use for C and C++
-SET(CMAKE_C_COMPILER i686-w64-mingw32.shared-gcc)
-SET(CMAKE_CXX_COMPILER i686-w64-mingw32.shared-g++)
-SET(CMAKE_RC_COMPILER i686-w64-mingw32.shared-windres)
-
-# here is the target environment located
-SET(CMAKE_FIND_ROOT_PATH /opt/mxe/usr/i686-w64-mingw32.shared)
-```
-
 ```bash
 cmake . -DCMAKE_TOOLCHAIN_FILE=/opt/mxe/usr/i686-w64-mingw32.shared/share/cmake/mxe-conf.cmake -DBUILD_DEMOS:BOOL=OFF -DBUILD_EXTRAS:BOOL=OFF -DBUILD_UNIT_TESTS:BOOL=OFF -DBUILD_SHARED_LIBS:BOOL=ON -Wno-dev . -G "Unix Makefiles"
 make
+make install
 ```
 
 WIP
