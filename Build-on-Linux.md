@@ -2,8 +2,8 @@
 
 ## Debian
 
-* [Build on Debian Jessie](Build-on-Debian---Jessie)
-* [Build on Debian Bullseye](Build-on-Debian---Bullseye)
+* [Build on Debian Jessie](Build-on-Debian---Jessie) (deprecated)
+* [Build on Debian Bullseye](Build-on-Debian---Bullseye) (recommended)
 
 ## Ubuntu
 
