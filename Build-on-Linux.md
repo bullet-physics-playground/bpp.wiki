@@ -2,7 +2,8 @@
 
 ## Debian
 
-* [Build on Debian/Jessie](Build-on-Debian---Jessie)
+* [Build on Debian Jessie](Build-on-Debian---Jessie)
+* [Build on Debian Bullseye](Build-on-Debian---Bullseye)
 
 ## Ubuntu
 
