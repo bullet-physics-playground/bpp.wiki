@@ -44,7 +44,7 @@ Build and run BPP from command-line:
 ```bash
 git clone https://github.com/bullet-physics-playground/bpp --depth=1
 cd bpp
-QT_SELECT=qt5 qmake
+QT_SELECT=qt5 qmake CONFIG+=debug
 make -j $(nproc)
-./bpp
+debug/bpp
 ```
