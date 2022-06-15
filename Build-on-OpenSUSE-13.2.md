@@ -35,7 +35,7 @@ WIP...
 sudo zypper install git-core
 git clone https://github.com/bullet-physics-playground/bpp --depth=1
 cd bpp
-qmake
+qmake CONFIG+=debug
 make -j $(nproc)
-./bpp
+debug/bpp
 ```
