@@ -28,4 +28,6 @@ make
 make install
 ```
 
+bullet3, see: https://pybullet.org/Bullet/phpBB3/viewtopic.php?p=31552#p31552
+
 WIP..
