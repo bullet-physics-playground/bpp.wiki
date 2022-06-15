@@ -11,10 +11,6 @@
 * [Build on Ubuntu 21.10](Build-on-Ubuntu-21.10) (deprecated)
 * [Build on Ubuntu 22.04](Build-on-Ubuntu-22.04) (recommended)
 
-## Mint
-
-* [Build on Mint 17.3](Build-on-Mint-17.3)
-
 ## OpenSUSE
 
 * [Build on OpenSUSE 13.2](Build-on-OpenSUSE-13.2)
