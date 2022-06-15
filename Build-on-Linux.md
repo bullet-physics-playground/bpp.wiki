@@ -14,4 +14,3 @@
 ## OpenSUSE
 
 * [Build on OpenSUSE 13.2](Build-on-OpenSUSE-13.2)
-* [Build on OpenSUSE Tumbleweed](Build-on-OpenSUSE-Tumbleweed)
