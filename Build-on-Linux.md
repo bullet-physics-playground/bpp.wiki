@@ -1,5 +1,3 @@
-# Select your favorite Linux distribution
-
 ## Debian
 
 * [Build on Debian Jessie](Build-on-Debian---Jessie) (deprecated)
