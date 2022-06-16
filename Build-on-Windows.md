@@ -28,6 +28,12 @@ make
 make install
 ```
 
-bullet3, see: https://pybullet.org/Bullet/phpBB3/viewtopic.php?p=31552#p31552
+bullet3, see: https://pybullet.org/Bullet/phpBB3/viewtopic.php?p=31552#p31552 :
+
+```bash
+x86_64-w64-mingw32.shared-cmake . -DINSTALL_LIBS=ON -DBUILD_CPU_DEMOS=OFF -DBUILD_DEMOS=OFF -DBUILD_EXTRAS=OFF -DBUILD_MULTITHREADING=OFF -DBUILD_UNIT_TESTS=OFF -DUSE_CUSTOM_VECOR_MATH=OFF -DUSE_DOUBLE_PRECISION=OFF -DUSE_GLUT=OFF -DUSE_GRAPHICAL_BENCHMARK=OFFH
+make
+make install
+```
 
 WIP..
