@@ -1,4 +1,4 @@
-The native Windows build is complicated and error-prone. As of 2016-06 the preferred way by [@koppi](https://github.com/koppi) to build bpp for Windows is to cross-compile bpp using [MXE](http://mxe.cc/):
+Cross-compile bpp using [MXE](http://mxe.cc/) as follows:
 
 ```bash
 cd /opt
