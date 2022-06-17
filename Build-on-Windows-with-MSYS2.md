@@ -25,4 +25,13 @@ cmake ..
 ninja
 ```
 
+Download and compile bullet3.06:
+```bash
+git clone https://github.com/bullet-physics-playground/bullet3
+git checkout 3.06
+mkdir build && cd build
+cmake -DINSTALL_LIBS=ON -DBUILD_CPU_DEMOS=OFF -DBUILD_DEMOS=OFF -DBUILD_EXTRAS=OFF -DBUILD_MULTITHREADING=OFF -DBUILD_UNIT_TESTS=OFF -DUSE_CUSTOM_VECOR_MATH=OFF -DUSE_DOUBLE_PRECISION=OFF -DUSE_GLUT=OFF -DUSE_GRAPHICAL_BENCHMARK=OFF ..
+ninja
+```
+
 WIP..
