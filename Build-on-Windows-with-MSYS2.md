@@ -8,10 +8,21 @@ pacman -S --needed mingw-w64-x86_64-qt5 mingw-w64-x86_64-assimp mingw-w64-x86_64
 pacman -S --needed mingw-w64-x86_64-boost mingw-w64-x86_64-bullet mingw-w64-x86_64-lua51 unzip cmake
 ```
 
-Run "MSYS MinGW 64-bit" from Start menu:
-```bash
-...
-```
+Run "MSYS MinGW 64-bit" from Start menu
 
+Download and compile lua5.4.4:
+```bash
+curl -R -O https://www.lua.org/ftp/lua-5.4.4.tar.gz
+tar xvf lua-5.4.4.tar.gz
+cd lua-5.4.4/src
+make mingw && cd .. && make install
+```
+Download and compile luabind fork:
+```bash
+git clone https://github.com/bullet-physics-playground/luabind
+cd luabind && mkdir build && cd build
+cmake ..
+ninja
+```
 
 WIP..
