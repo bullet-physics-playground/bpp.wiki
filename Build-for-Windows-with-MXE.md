@@ -43,4 +43,4 @@ Clone, build bpp (WIP):
 make
 ```
 
-WIP..
+WIP, see: https://github.com/bullet-physics-playground/bpp/actions/workflows/mxe.yml
