@@ -1,4 +1,4 @@
-Install MSYS2 from https://www.msys2.org/ .
+Install MSYS2 from https://www.msys2.org/ . See https://gist.github.com/Bluexin/1c58d9b6d707f755b66a94314e3dfd32
 
 Next, run:
 ```bash
