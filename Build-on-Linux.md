@@ -11,7 +11,7 @@
 
 ## Mint
 
-* [Build on Mint 20.03](Build-on-Mint-20.03) (recommended)
+* [Build on Mint 20.3](Build-on-Mint-20.3) (recommended)
 
 ## OpenSUSE
 
