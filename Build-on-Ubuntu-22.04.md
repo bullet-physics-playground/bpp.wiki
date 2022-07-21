@@ -25,14 +25,14 @@ sudo apt -y install qtcreator
 
 Build and run BPP within Qt Creator:
 ```bash
-git clone https://github.com/bullet-physics-playground/bpp --depth=1
+git clone https://github.com/bullet-physics-playground/bpp
 cd bpp
 qtcreator bpp.pro
 ```
 
 Build and run BPP from command-line:
 ```bash
-git clone https://github.com/bullet-physics-playground/bpp --depth=1
+git clone https://github.com/bullet-physics-playground/bpp
 cd bpp
 QT_SELECT=qt5 qmake CONFIG+=debug   # for bpp debug binary
 QT_SELECT=qt5 qmake CONFIG+=release # for bpp release binary
@@ -44,6 +44,13 @@ Or build and install a Debian package:
 ```bash
 sudo apt -qq -y install -qq devscripts equivs
 mk-build-deps -i -s sudo -t "apt --yes --no-install-recommends"
+TARGET=$(. /etc/lsb-release && echo $DISTRIB_CODENAME)
+VERSION="$(git describe --tags | sed -e "s/^v//" -e "s/-/+git/")"
+dch --create \
+            --distribution ${TARGET} \
+            --package bpp \
+            --newversion ${VERSION}~${TARGET}1 \
+            "Automatic build from Github"
 dpkg-buildpackage -b -rfakeroot -us -uc
 cd ..
 sudo dpkg -i bpp*.deb
