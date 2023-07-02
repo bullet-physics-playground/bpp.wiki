@@ -1,6 +1,6 @@
 # MXE
 
-* [Build for Windows with MXE](https://github.com/bullet-physics-playground/bpp/wiki/Build-for-Windows-with-MXE) (WIP)
+* [Build for Windows with MXE](https://github.com/bullet-physics-playground/bpp/wiki/Build-for-Windows-with-MXE)
 
 # MSYS2
 
