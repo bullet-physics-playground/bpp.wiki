@@ -26,7 +26,7 @@ cmake ..
 ninja
 ```
 
-Download and compile bullet:
+Install bullet:
 ```bash
 pacman -S mingw-w64-x86_64-bullet
 ```
