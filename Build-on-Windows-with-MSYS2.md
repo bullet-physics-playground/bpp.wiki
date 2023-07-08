@@ -7,8 +7,7 @@ pacman -S --needed base-devel mingw-w64-x86_64-toolchain mingw-w64-x86_64-qt-cre
 pacman -S --needed mingw-w64-x86_64-qt5 mingw-w64-x86_64-assimp mingw-w64-x86_64-freeglut
 pacman -S --needed mingw-w64-x86_64-glew mingw-w64-x86_64-SDL2
 pacman -S --needed mingw-w64-x86_64-boost mingw-w64-x86_64-lua51 unzip
-pacman -S --needed mingw-w64-x86_64-boost mingw-w64-x86_64-cmake
-pacman -S --needed mingw-w64-x86_64-boost mingw-w64-x86_64-ninja
+pacman -S --needed mingw-w64-x86_64-cmake mingw-w64-x86_64-ninja
 pacman -S --needed mingw-w64-x86_64-qscintilla
 pacman -S --needed mingw-w64-x86_64-bullet
 ```
