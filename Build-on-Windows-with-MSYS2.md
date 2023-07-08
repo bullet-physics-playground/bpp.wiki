@@ -40,13 +40,40 @@ Download and compile bpp:
 cd
 git clone https://github.com/bullet-physics-playground/bpp
 cd bpp
+```
+
+In bpp.pro replace two lines as shown in the following diff:
+```diff
+index e5f5300..05f0c98 100755
+--- a/bpp.pro
++++ b/bpp.pro
+@@ -19,11 +19,11 @@ QMAKE_CXXFLAGS += -Wno-attributes -Wno-deprecated -Wno-deprecated-copy -Wno-depr
+
+ win32 {
+
+-#  CONFIG += build_with_msys2
+-#  include(msys2.pri)
++  CONFIG += build_with_msys2
++  include(msys2.pri)
+
+-  CONFIG += build_with_mxe
+-  include(mxe.pri)
++#  CONFIG += build_with_mxe
++#  include(mxe.pri)
+
+   RESOURCES   += res.qrc humanity.qrc
+
+```
+
+Next build bpp:
+```bash
 qmake
 make
 ```
 
-Run bpp:
+And run bpp:
 ```bash
 ./release/bpp.exe
 ```
 
-WIP (work in progress)..
+WIP (work in progress): TODO figure out howto deploy the app (copy dlls and plugins).
