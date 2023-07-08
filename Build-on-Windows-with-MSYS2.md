@@ -10,7 +10,7 @@ pacman -S --needed mingw-w64-x86_64-boost mingw-w64-x86_64-lua51 unzip
 pacman -S --needed mingw-w64-x86_64-boost mingw-w64-x86_64-cmake
 pacman -S --needed mingw-w64-x86_64-boost mingw-w64-x86_64-ninja
 pacman -S --needed mingw-w64-x86_64-qscintilla
-pacman -S mingw-w64-x86_64-bullet
+pacman -S --needed mingw-w64-x86_64-bullet
 ```
 
 Run "MSYS MinGW 64-bit" from Start menu
