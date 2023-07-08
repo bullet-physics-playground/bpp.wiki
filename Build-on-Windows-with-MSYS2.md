@@ -18,6 +18,7 @@ Run "MSYS MinGW 64-bit" from Start menu
 
 Download and compile luabind fork:
 ```bash
+cd
 git clone https://github.com/bullet-physics-playground/luabind
 cd luabind && mkdir build && cd build
 cmake ..
