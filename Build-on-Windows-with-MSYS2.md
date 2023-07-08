@@ -24,4 +24,28 @@ cmake ..
 ninja
 ```
 
-WIP..
+Download and compile libQGlViewer:
+```bash
+cd
+git clone https://github.com/GillesDebunne/libQGLViewer.git
+cd libQGLViewer
+cd QGLViewer
+qmake
+make
+```
+
+Download and compile bpp:
+```bash
+cd
+git clone https://github.com/bullet-physics-playground/bpp
+cd bpp
+qmake
+make
+```
+
+Run bpp:
+```bash
+./release/bpp.exe
+```
+
+WIP (work in progress)..
