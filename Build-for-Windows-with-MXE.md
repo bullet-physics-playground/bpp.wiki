@@ -42,5 +42,3 @@ Clone, build bpp (WIP):
 /opt/mxe/usr/x86_64-w64-mingw32.shared/qt5/bin/qmake CONFIG+=debug
 make
 ```
-
-For more details, see: https://github.com/bullet-physics-playground/bpp/actions/workflows/mxe.yml
