@@ -10,6 +10,7 @@ nice make MXE_TARGETS='x86_64-w64-mingw32.shared' qt5  QT5_BUILD_TYPE=-debug-and
 
 Download and build libQGLViewer:
 ```bash
+cd /opt
 git clone https://github.com/GillesDebunne/libQGLViewer
 cd libQGLViewer/QGLViewer
 /opt/mxe/usr/x86_64-w64-mingw32.shared/qt5/bin/qmake
@@ -19,6 +20,7 @@ make
 Download and build luabind:
 
 ```bash
+cd /opt
 apt-get source luabind # luabind-0.9.1+git20150823+dfsg
 ```
 
