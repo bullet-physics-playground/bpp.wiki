@@ -33,7 +33,7 @@ cd libQGLViewer
 cd QGLViewer
 qmake
 make
-cp *.dll mingw64/bin
+cp *.dll /mingw64/bin
 ```
 
 Download and compile bpp:
