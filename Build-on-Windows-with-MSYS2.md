@@ -21,7 +21,7 @@ Download and compile luabind fork:
 cd
 git clone https://github.com/bullet-physics-playground/luabind
 cd luabind && mkdir build && cd build
-cmake ..
+cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 ..
 ninja
 ```
 
