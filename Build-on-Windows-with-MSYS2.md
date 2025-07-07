@@ -25,7 +25,7 @@ cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 ..
 ninja
 ```
 
-Download and compile libQGlViewer:
+Download and compile and install libQGlViewer:
 ```bash
 cd
 git clone https://github.com/GillesDebunne/libQGLViewer.git
@@ -33,6 +33,7 @@ cd libQGLViewer
 cd QGLViewer
 qmake
 make
+cp *.dll mingw64/bin
 ```
 
 Download and compile bpp:
