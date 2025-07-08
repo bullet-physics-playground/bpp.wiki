@@ -12,8 +12,8 @@
 
 ## Mint
 
-* [Build on Mint 20.3](Build-on-Mint-20.3) (recommended)
+* [Build on Mint 20.3](Build-on-Mint-20.3) (deprecated)
 
 ## OpenSUSE
 
-* [Build on OpenSUSE 13.2](Build-on-OpenSUSE-13.2)
+* [Build on OpenSUSE 13.2](Build-on-OpenSUSE-13.2) (deprecated)
