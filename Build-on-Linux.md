@@ -5,8 +5,6 @@
 
 ## Ubuntu
 
-* [Build on Ubuntu 20.04](Build-on-Ubuntu-20.04) (deprecated)
-* [Build on Ubuntu 21.10](Build-on-Ubuntu-21.10) (deprecated)
 * [Build on Ubuntu 22.04](Build-on-Ubuntu-22.04) (deprecated)
 * [Build on Ubuntu 24.04](Build-on-Ubuntu-24.04) (recommended)
 
