@@ -38,5 +38,3 @@ QT_SELECT=qt5 qmake CONFIG+=release
 make -j $(nproc)
 release/bpp
 ```
-
-WIP
