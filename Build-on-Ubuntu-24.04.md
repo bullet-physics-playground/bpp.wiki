@@ -34,10 +34,10 @@ Build and run BPP from command-line:
 ```bash
 git clone https://github.com/bullet-physics-playground/bpp
 cd bpp
-QT_SELECT=qt5 qmake CONFIG+=debug   # for bpp debug binary
-QT_SELECT=qt5 qmake CONFIG+=release # for bpp release binary
+QT_SELECT=qt5 qmake CONFIG+=debug_and_release
 make -j $(nproc)
-release/bpp
+release/bpp # for the release build
+debug/bpp   # for the debug build
 ```
 
 Or build and install a Debian package:
