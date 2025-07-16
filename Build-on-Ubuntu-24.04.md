@@ -32,12 +32,15 @@ qtcreator bpp.pro
 
 Build and run BPP from command-line:
 ```bash
-git clone https://github.com/bullet-physics-playground/bpp
-cd bpp
+cd
+git clone https://github.com/bullet-physics-playground/bpp && cd bpp
 QT_SELECT=qt5 qmake CONFIG+=debug_and_release
-make -j $(nproc)
-release/bpp # for the release build
-debug/bpp   # for the debug build
+
+make -j $(nproc) debug # for the debug build
+make -j $(nproc) release # for the release build
+
+debug/bpp   # run the debug build
+release/bpp # run the release build
 ```
 
 Or build and install a Debian package:
