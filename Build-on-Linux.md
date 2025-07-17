@@ -1,6 +1,5 @@
 ## Debian
 
-* [Build on Debian Jessie](Build-on-Debian---Jessie) (deprecated)
 * [Build on Debian Bullseye](Build-on-Debian---Bullseye) (deprecated)
 * [Build on Debian Bookworm](Build-on-Debian---Bookworm) (recommended)
 
