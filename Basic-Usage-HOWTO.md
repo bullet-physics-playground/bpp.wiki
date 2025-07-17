@@ -58,7 +58,7 @@ release/bpp -n 200 -f demo/basic/00-hello-cmdline.lua | gnuplot -e "set terminal
 
 * To export, render and display a 200 frames animation of the above scene with POV-Ray, run:
 ```bash
-release/bpp -f demo/basic/00-hello-cmdline.lua -n 200 -e
+bpp -f demo/basic/00-hello-cmdline.lua -n 200 -e
 cd export/00-hello-cmdline
 povray +d 00-hello-cmdline.ini[720p] # see 00-hello-cmdline.ini for other presets
 ```
