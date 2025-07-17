@@ -31,7 +31,7 @@ v.cam.look = btVector3(0,5,0)         -- cam location
 * You can run bpp from the command-line and forward the output of the Lua script to [gnuplot](https://en.wikipedia.org/wiki/Gnuplot):
 
 ```bash
-release/bpp -n 200 -f demo/basic/00-hello-cmdline.lua | gnuplot -e "set terminal dumb; plot for[col=3:3] '/dev/stdin' using 1:col title columnheader(col) with lines"
+bpp -n 200 -f demo/basic/00-hello-cmdline.lua | gnuplot -e "set terminal dumb; plot for[col=3:3] '/dev/stdin' using 1:col title columnheader(col) with lines"
 
   10 **-----+------+------+------+------+------+------+------+------+-----++
      + **   +      +      +      +      +      +      +      +    Y ****** +
