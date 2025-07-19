@@ -13,7 +13,7 @@ Base class [Mesh](https://github.com/bullet-physics-playground/bpp/blob/master/s
 
 #### Bullet Physics bindings
 
-* [src/wrapper/lua_bullet.cpp](https://github.com/bullet-physics-playground/bpp/blob/master/src/wrapper/lua_bullet.cpp)
+* [src/lua_bullet.cpp](https://github.com/bullet-physics-playground/bpp/blob/master/src/lua_bullet.cpp)
 * [https://pybullet.org/Bullet/BulletFull](https://pybullet.org/Bullet/BulletFull/)
 
 Registered classes:
