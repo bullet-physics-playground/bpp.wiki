@@ -72,11 +72,11 @@ Registered classes:
 #### To get a listing of all registered classes, run
 
 ```bash
-bpp -f demo/basic/00-luabind.lua
+bpp -f demo/basic/02-luabind.lua
 ```
 
 #### To get a listing of all functions and properties of the class ```Cam```, run
 
 ```bash
-bpp -f demo/basic/00-luabind.lua -l "info(Cam())"
+bpp -f demo/basic/02-luabind.lua -l "info(Cam())"
 ```
