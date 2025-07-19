@@ -16,63 +16,10 @@ Base class [Mesh](https://github.com/bullet-physics-playground/bpp/blob/master/s
 * [src/lua_bullet.cpp](https://github.com/bullet-physics-playground/bpp/blob/master/src/lua_bullet.cpp)
 * [https://pybullet.org/Bullet/BulletFull](https://pybullet.org/Bullet/BulletFull/)
 
-Registered classes:
-
- * btVector3
- * btVector4
- * btBoxShape
- * btConeShape
- * btRigidBody
- * btTransform
- * btWheelInfo
- * btConeShapeX
- * btConeShapeZ
- * btQuaternion
- * btConvexShape
- * btMotionState
- * btSphereShape
- * btCapsuleShape
- * btConcaveShape
- * btCapsuleShapeX
- * btCapsuleShapeZ
- * btCompoundShape
- * btCylinderShape
- * btTriangleShape
- * btBU_Simplex1to4
- * btCollisionShape
- * btCylinderShapeX
- * btCylinderShapeZ
- * btRaycastVehicle
- * btCollisionObject
- * btConvexHullShape
- * btHingeConstraint
- * btTriangleShapeEx
- * btTypedConstraint
- * btMultiSphereShape
- * btSliderConstraint
- * btVehicleRaycaster
- * btDefaultMotionState
- * btTetrahedronShapeEx
- * btConvexInternalShape
- * btUniformScalingShape
- * btUniversalConstraint
- * btGeneric6DofConstraint
- * btPoint2PointConstraint
- * btPolyhedralConvexShape
- * btStridingMeshInterface
- * btConvexTriangleMeshShape
- * btDefaultVehicleRaycaster
- * btGeneric6DofSpringConstraint
- * btConvexInternalAabbCachingShape
- * btHingeAccumulatedAngleConstraint
- * btPolyhedralConvexAabbCachingShape
- * btRigidBodyConstructionInfo
- * btVehicleTuning
-
 #### To get a listing of all registered classes, run
 
 ```bash
-bpp -f demo/basic/02-luabind.lua
+for c in $(bpp -f demo/basic/02-luabind.lua -l "classes()"); do echo $c; bpp -f demo/basic/02-luabind.lua -l "info($c())"; done
 ```
 
 #### To get a listing of all functions and properties of the class ```Cam```, run
