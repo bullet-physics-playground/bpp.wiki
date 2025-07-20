@@ -15,15 +15,3 @@ Base class [Mesh](https://github.com/bullet-physics-playground/bpp/blob/master/s
 
 * [src/lua_bullet.cpp](https://github.com/bullet-physics-playground/bpp/blob/master/src/lua_bullet.cpp)
 * [https://pybullet.org/Bullet/BulletFull](https://pybullet.org/Bullet/BulletFull/)
-
-#### To get a listing of all registered classes, run
-
-```bash
-for c in $(bpp -f demo/basic/02-luabind.lua -l "classes()"); do echo $c; bpp -f demo/basic/02-luabind.lua -l "info($c())"; done
-```
-
-#### To get a listing of all functions and properties of the class ```Cam```, run
-
-```bash
-bpp -f demo/basic/02-luabind.lua -l "info(Cam())"
-```
