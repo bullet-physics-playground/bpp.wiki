@@ -14,3 +14,369 @@ Base class [Mesh](https://github.com/bullet-physics-playground/bpp/blob/master/s
 #### Bullet Physics bindings
 
 * [src/lua_bullet.cpp](https://github.com/bullet-physics-playground/bpp/blob/master/src/lua_bullet.cpp) / [https://pybullet.org/Bullet/BulletFull](https://pybullet.org/Bullet/BulletFull/)
+
+## registered classes
+* [btBoxShape](https://pybullet.org/Bullet/BulletFull/classbtBoxShape.html)
+* [btConeShape](https://pybullet.org/Bullet/BulletFull/classbtConeShape.html)
+* [btRigidBody](https://pybullet.org/Bullet/BulletFull/classbtRigidBody.html)
+* [btTransform](https://pybullet.org/Bullet/BulletFull/classbtTransform.html)
+* [btWheelInfo](https://pybullet.org/Bullet/BulletFull/classbtWheelInfo.html)
+* [JoystickInfo](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/joystickinfo.cpp)
+* [btConeShapeX](https://pybullet.org/Bullet/BulletFull/classbtConeShapeX.html)
+* [btConeShapeZ](https://pybullet.org/Bullet/BulletFull/classbtConeShapeZ.html)
+* [btEmptyShape](https://pybullet.org/Bullet/BulletFull/classbtEmptyShape.html)
+* [btQuaternion](https://pybullet.org/Bullet/BulletFull/classbtQuaternion.html)
+* [btConvexShape](https://pybullet.org/Bullet/BulletFull/classbtConvexShape.html)
+* [btMotionState](https://pybullet.org/Bullet/BulletFull/classbtMotionState.html)
+* [btSphereShape](https://pybullet.org/Bullet/BulletFull/classbtSphereShape.html)
+* [btCapsuleShape](https://pybullet.org/Bullet/BulletFull/classbtCapsuleShape.html)
+* [btConcaveShape](https://pybullet.org/Bullet/BulletFull/classbtConcaveShape.html)
+* [btTriangleMesh](https://pybullet.org/Bullet/BulletFull/classbtTriangleMesh.html)
+* [btCapsuleShapeX](https://pybullet.org/Bullet/BulletFull/classbtCapsuleShapeX.html)
+* [btCapsuleShapeZ](https://pybullet.org/Bullet/BulletFull/classbtCapsuleShapeZ.html)
+* [btCompoundShape](https://pybullet.org/Bullet/BulletFull/classbtCompoundShape.html)
+* [btCylinderShape](https://pybullet.org/Bullet/BulletFull/classbtCylinderShape.html)
+* [btTriangleShape](https://pybullet.org/Bullet/BulletFull/classbtTriangleShape.html)
+* [btBU_Simplex1to4](https://pybullet.org/Bullet/BulletFull/classbtBU_Simplex1to4.html)
+* [btCollisionShape](https://pybullet.org/Bullet/BulletFull/classbtCollisionShape.html)
+* [btCylinderShapeX](https://pybullet.org/Bullet/BulletFull/classbtCylinderShapeX.html)
+* [btCylinderShapeZ](https://pybullet.org/Bullet/BulletFull/classbtCylinderShapeZ.html)
+* [btRaycastVehicle](https://pybullet.org/Bullet/BulletFull/classbtRaycastVehicle.html)
+* [btCollisionObject](https://pybullet.org/Bullet/BulletFull/classbtCollisionObject.html)
+* [btConvexHullShape](https://pybullet.org/Bullet/BulletFull/classbtConvexHullShape.html)
+* [btHingeConstraint](https://pybullet.org/Bullet/BulletFull/classbtHingeConstraint.html)
+* [btTriangleShapeEx](https://pybullet.org/Bullet/BulletFull/classbtTriangleShapeEx.html)
+* [btTypedConstraint](https://pybullet.org/Bullet/BulletFull/classbtTypedConstraint.html)
+* [btGImpactMeshShape](https://pybullet.org/Bullet/BulletFull/classbtGImpactMeshShape.html)
+* [btMultiSphereShape](https://pybullet.org/Bullet/BulletFull/classbtMultiSphereShape.html)
+* [btSliderConstraint](https://pybullet.org/Bullet/BulletFull/classbtSliderConstraint.html)
+* [btVehicleRaycaster](https://pybullet.org/Bullet/BulletFull/classbtVehicleRaycaster.html)
+* [btDefaultMotionState](https://pybullet.org/Bullet/BulletFull/classbtDefaultMotionState.html)
+* [btTetrahedronShapeEx](https://pybullet.org/Bullet/BulletFull/classbtTetrahedronShapeEx.html)
+* [btConvexInternalShape](https://pybullet.org/Bullet/BulletFull/classbtConvexInternalShape.html)
+* [btUniformScalingShape](https://pybullet.org/Bullet/BulletFull/classbtUniformScalingShape.html)
+* [btUniversalConstraint](https://pybullet.org/Bullet/BulletFull/classbtUniversalConstraint.html)
+* [btGImpactShapeInterface](https://pybullet.org/Bullet/BulletFull/classbtGImpactShapeInterface.html)
+* [btGeneric6DofConstraint](https://pybullet.org/Bullet/BulletFull/classbtGeneric6DofConstraint.html)
+* [btPoint2PointConstraint](https://pybullet.org/Bullet/BulletFull/classbtPoint2PointConstraint.html)
+* [btPolyhedralConvexShape](https://pybullet.org/Bullet/BulletFull/classbtPolyhedralConvexShape.html)
+* [btStridingMeshInterface](https://pybullet.org/Bullet/BulletFull/classbtStridingMeshInterface.html)
+* [btConvexTriangleMeshShape](https://pybullet.org/Bullet/BulletFull/classbtConvexTriangleMeshShape.html)
+* [btDefaultVehicleRaycaster](https://pybullet.org/Bullet/BulletFull/classbtDefaultVehicleRaycaster.html)
+* [btTriangleIndexVertexArray](https://pybullet.org/Bullet/BulletFull/classbtTriangleIndexVertexArray.html)
+* [btGeneric6DofSpringConstraint](https://pybullet.org/Bullet/BulletFull/classbtGeneric6DofSpringConstraint.html)
+* [btConvexInternalAabbCachingShape](https://pybullet.org/Bullet/BulletFull/classbtConvexInternalAabbCachingShape.html)
+* [btHingeAccumulatedAngleConstraint](https://pybullet.org/Bullet/BulletFull/classbtHingeAccumulatedAngleConstraint.html)
+* [btPolyhedralConvexAabbCachingShape](https://pybullet.org/Bullet/BulletFull/classbtPolyhedralConvexAabbCachingShape.html)
+* [Cam](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cam.cpp)
+* [Cube](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cube.cpp)
+* [Mesh](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/mesh.cpp)
+* [Plane](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/plane.cpp)
+* [Object](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/object.cpp)
+* [QColor](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/qcolor.cpp)
+* [Sphere](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/sphere.cpp)
+* [Viewer](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/viewer.cpp)
+* [btAABB](https://pybullet.org/Bullet/BulletFull/classbtAABB.html)
+* [Objects](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/objects.cpp)
+* [Palette](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/palette.cpp)
+* [QString](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/qstring.cpp)
+* [Cylinder](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cylinder.cpp)
+* [OpenSCAD](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/openscad.cpp)
+* [btVector3](https://pybullet.org/Bullet/BulletFull/classbtVector3.html)
+* [btVector4](https://pybullet.org/Bullet/BulletFull/classbtVector4.html)
+* [btRigidBodyConstructionInfo](https://pybullet.org/Bullet/BulletFull/classbtRigidBodyConstructionInfo.html)
+* [btVehicleTuning](https://pybullet.org/Bullet/BulletFull/classbtVehicleTuning.html)
+* [class_info_data](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/class_info_data.cpp)
+* [Camera](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/camera.cpp)
+## class details
+* **btVector3**
+  * properties:
+      * y number
+      * x number
+      * z number
+  * methods:
+    * __init
+    * getX
+    * __tostring
+    * fuzzyZero
+    * normalize
+    * dot
+    * angle
+    * minAxis
+    * isZero
+    * __div
+    * distance2
+    * cross
+    * rotate
+    * furthestAxis
+    * __eq
+    * maxAxis
+    * triple
+    * absolute
+    * getY
+    * setZ
+    * closestAxis
+    * setY
+    * length2
+    * distance
+    * setX
+    * __add
+    * setZero
+    * normalized
+    * __mul
+    * getZ
+    * length
+    * __sub
+    * lerp
+* **btBoxShape**
+  * properties:
+      * userPointer nil
+  * methods:
+    * __init
+    * localGetSupportVertexNonVirtual
+    * getUserPointer
+    * getShapeType
+    * getMarginNonVirtual
+    * serialize
+    * getLocalScaling
+    * getMargin
+    * calculateLocalInertia
+    * getHalfExtentsWithoutMargin
+    * setLocalScaling
+    * isCompound
+    * setMargin
+    * serializeSingleShape
+    * isConvex
+    * getHalfExtentsWithMargin
+    * getImplicitShapeDimensions
+    * localGetSupportVertexWithoutMarginNonVirtual
+    * getAabb
+    * setSafeMargin
+    * getMarginNV
+    * isConvex2d
+    * setImplicitShapeDimensions
+    * getAabbNonVirtual
+    * getName
+    * isNonMoving
+    * getLocalScalingNV
+    * isSoftBody
+    * isInfinite
+    * setUserPointer
+    * localGetSupportingVertexWithoutMargin
+    * calculateSerializeBufferSize
+    * isPolyhedral
+    * isConcave
+* **btConeShape**
+  * properties:
+      * userPointer nil
+      * radius number
+      * height number
+  * methods:
+    * __init
+    * localGetSupportVertexNonVirtual
+    * localGetSupportingVertex
+    * getUserPointer
+    * getShapeType
+    * getMarginNonVirtual
+    * serialize
+    * getRadius
+    * setImplicitShapeDimensions
+    * getMargin
+    * calculateLocalInertia
+    * setRadius
+    * setSafeMargin
+    * setLocalScaling
+    * isCompound
+    * setMargin
+    * serializeSingleShape
+    * setHeight
+    * isConvex
+    * getImplicitShapeDimensions
+    * localGetSupportVertexWithoutMarginNonVirtual
+    * isNonMoving
+    * isConvex2d
+    * setConeUpIndex
+    * calculateSerializeBufferSize
+    * getConeUpIndex
+    * getLocalScaling
+    * isInfinite
+    * getAabbNonVirtual
+    * getName
+    * localGetSupportingVertexWithoutMargin
+    * getLocalScalingNV
+    * getHeight
+    * isSoftBody
+    * getAabb
+    * setUserPointer
+    * getMarginNV
+    * isPolyhedral
+    * isConcave
+* **btTransform**
+  * methods:
+    * setIdentity
+    * setRotation
+    * inverseTimes
+    * getRotation
+    * setFromOpenGLMatrix
+    * __init
+    * mult
+    * inverse
+    * invXform
+    * getIdentity
+    * setBasis
+    * getOpenGLMatrix
+    * setOrigin
+* **btDefaultMotionState**
+  * methods:
+    * __init
+    * setWorldTransform
+    * getWorldTransform
+* **btBoxShape**
+  * properties:
+      * userPointer nil
+  * methods:
+    * __init
+    * localGetSupportVertexNonVirtual
+    * getUserPointer
+    * getShapeType
+    * getMarginNonVirtual
+    * serialize
+    * getLocalScaling
+    * getMargin
+    * calculateLocalInertia
+    * getHalfExtentsWithoutMargin
+    * setLocalScaling
+    * isCompound
+    * setMargin
+    * serializeSingleShape
+    * isConvex
+    * getHalfExtentsWithMargin
+    * getImplicitShapeDimensions
+    * localGetSupportVertexWithoutMarginNonVirtual
+    * getAabb
+    * setSafeMargin
+    * getMarginNV
+    * isConvex2d
+    * setImplicitShapeDimensions
+    * getAabbNonVirtual
+    * getName
+    * isNonMoving
+    * getLocalScalingNV
+    * isSoftBody
+    * isInfinite
+    * setUserPointer
+    * localGetSupportingVertexWithoutMargin
+    * calculateSerializeBufferSize
+    * isPolyhedral
+    * isConcave
+* **btRigidBodyConstructionInfo**
+  * methods:
+    * __init
+* **btRigidBody**
+  * methods:
+    * getCenterOfMassTransform
+    * __init
+    * getAngularSleepingThreshold
+    * clearForces
+    * setNewBroadphaseProxy
+    * computeImpulseDenominator
+    * getMotionState
+    * setCenterOfMassTransform
+    * getConstraintRef
+    * checkCollideWithOverride
+    * setGravity
+    * setDamping
+    * isStaticObject
+    * getWorldTransform
+    * proceedToTransform
+    * setLinearVelocity
+    * setWorldTransform
+    * getNumConstraintRefs
+    * getCcdMotionThreshold
+    * getCollisionShape
+    * integrateVelocities
+    * getCollisionFlags
+    * applyImpulse
+    * translate
+    * forceActivationState
+    * getAabb
+    * predictIntegratedTransform
+    * getAngularDamping
+    * getInterpolationWorldTransform
+    * updateInertiaTensor
+    * setIslandTag
+    * getVelocityInLocalPoint
+    * setInvInertiaDiagLocal
+    * checkCollideWith
+    * updateDeactivation
+    * setActivationState
+    * getCenterOfMassPosition
+    * setInterpolationLinearVelocity
+    * getInvMass
+    * setInterpolationWorldTransform
+    * getBroadphaseProxy
+    * setMotionState
+    * setUserPointer
+    * setFlags
+    * setAngularFactor
+    * getCcdSweptSphereRadius
+    * getLinearDamping
+    * getCompanionId
+    * getLinearFactor
+    * applyCentralForce
+    * setLinearFactor
+    * getFlags
+    * applyDamping
+    * computeAngularImpulseDenominator
+    * wantsSleeping
+    * getActivationState
+    * setAnisotropicFriction
+    * isInWorld
+    * setCcdMotionThreshold
+    * setSleepingThresholds
+    * getInterpolationAngularVelocity
+    * setFriction
+    * hasContactResponse
+    * getGravity
+    * getAngularFactor
+    * applyTorque
+    * getUserPointer
+    * setCompanionId
+    * addConstraintRef
+    * getLinearSleepingThreshold
+    * setHitFraction
+    * setCollisionFlags
+    * applyTorqueImpulse
+    * setContactProcessingThreshold
+    * getCcdSquareMotionThreshold
+    * getAnisotropicFriction
+    * getTotalTorque
+    * setRestitution
+    * isActive
+    * getInvInertiaTensorWorld
+    * getFriction
+    * getOrientation
+    * getHitFraction
+    * setAngularVelocity
+    * getTotalForce
+    * setInterpolationAngularVelocity
+    * getInvInertiaDiagLocal
+    * hasAnisotropicFriction
+    * applyGravity
+    * getLinearVelocity
+    * applyCentralImpulse
+    * saveKinematicState
+    * setDeactivationTime
+    * setCcdSweptSphereRadius
+    * getInterpolationLinearVelocity
+    * getIslandTag
+    * removeConstraintRef
+    * getRestitution
+    * activate
+    * getBroadphaseHandle
+    * setMassProps
+    * mergesSimulationIslands
+    * isKinematicObject
+    * getAngularVelocity
+    * getDeactivationTime
+    * applyForce
