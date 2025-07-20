@@ -380,3 +380,5 @@ Base class [Mesh](https://github.com/bullet-physics-playground/bpp/blob/master/s
     * getAngularVelocity
     * getDeactivationTime
     * applyForce
+
+(WIP)
