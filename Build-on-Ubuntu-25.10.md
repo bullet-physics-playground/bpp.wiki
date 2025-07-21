@@ -43,18 +43,14 @@ release/bpp
 
 Or build and install a Debian package:
 ```bash
-sudo apt -qq -y install -qq devscripts equivs
+sudo apt -qq -y install devscripts equivs
 mk-build-deps -i -s sudo -t "apt --yes --no-install-recommends"
 TARGET=$(. /etc/lsb-release && echo $DISTRIB_CODENAME)
 VERSION="$(git describe --tags | sed -e "s/^v//" -e "s/-/+git/")"
-dch --create \
-            --distribution ${TARGET} \
-            --package bpp \
-            --newversion ${VERSION}~${TARGET}1 \
-            "Automatic build from Github"
+dch --create --distribution ${TARGET} --package bpp --newversion ${VERSION}~${TARGET}1 "Automatic build from Github"
 dpkg-buildpackage -b -rfakeroot -us -uc
 cd ..
 sudo dpkg -i bpp*.deb
 sudo apt -f install
 ```
-and run BPP from the Ubuntu program launcher (windows key + search, type "bpp").
+And run BPP from the Ubuntu program launcher (Windows key + search, type “bpp”).
