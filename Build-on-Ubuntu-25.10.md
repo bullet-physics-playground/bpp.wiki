@@ -1,3 +1,5 @@
+**TODO**: On Ubuntu 25.10, Wayland is the default windowing system and libQGLViewer is not yet patched to run on it.
+
 ```bash
 sudo apt -y install libbullet-dev libassimp-dev liblua5.1-dev libluabind-dev  \
                     libqglviewer-headers libqglviewer-dev-qt5 freeglut3-dev libglew-dev \
