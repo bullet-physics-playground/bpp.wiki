@@ -1,1 +1,1 @@
-To be written. Feel free to improve, as I do not have a Mac. – [@koppi](https://github.com/koppi)
+Please test it. I can't test the app on MacOS because I don't have a Macintosh computer. – [@koppi](https://github.com/koppi)
