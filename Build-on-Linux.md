@@ -1,8 +1,8 @@
 ## Debian
 
 * [Build on Debian Bullseye](Build-on-Debian---Bullseye) (deprecated)
-* [Build on Debian Bookworm](Build-on-Debian---Bookworm) (recommended)
-* [Build on Debian Trixie](Build-on-Debian---Trixie) (development branch)
+* [Build on Debian Bookworm](Build-on-Debian---Bookworm) (deprecated)
+* [Build on Debian Trixie](Build-on-Debian---Trixie) (recommended)
 
 ## Ubuntu
 
