@@ -37,6 +37,6 @@ cd bpp
 QT_SELECT=qt5 qmake CONFIG+=debug_and_release
 make -j $(nproc)
 
-debug/bpp   # run debug
+gdb debug/bpp   # run debug
 release/bpp # run release
 ```
