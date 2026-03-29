@@ -6,5 +6,5 @@
 
 ## Ubuntu
 
-* [Build on Ubuntu 24.04](Build-on-Ubuntu-24.04) (recommended)
-* [Build on Ubuntu 25.10](Build-on-Ubuntu-25.10) (development branch)
+* [Build on Ubuntu 24.04](Build-on-Ubuntu-24.04) (deprecated)
+* [Build on Ubuntu 26.04](Build-on-Ubuntu-26.04) (recommended)
