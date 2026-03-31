@@ -1,6 +1,6 @@
 ![00-hello-cmdline.gif](00-hello-cmdline.gif)
 
-A simple Bullet Physics Playground scene consists of a LUA script that defines the basic objects in the physics world. See [demo/basic/00-hello-cmdline.lua](https://github.com/bullet-physics-playground/bpp/blob/master/demo/basic/00-hello-cmdline.lua) to get started:
+A simple Bullet Physics Playground scene consists of a LUA script that defines the basic objects in the physics world. See [demo/basic/01-hello-cmdline.lua](https://github.com/bullet-physics-playground/bpp/blob/master/demo/basic/01-hello-cmdline.lua) to get started:
 
 #### a white plane in the x-z dimension
 
