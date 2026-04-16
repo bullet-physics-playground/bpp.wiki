@@ -1,23 +1,8 @@
 ```bash
 sudo apt -y install libbullet-dev libassimp-dev liblua5.1-dev libluabind-dev \
                     freeglut3-dev libglew-dev qtbase5-dev git g++ make libsdl2-dev \
-                    libqglviewer-dev-qt5
+                    libqglviewer-dev-qt5 openscad povray povray-examples
 ```
-
-Optional but recommended run-time dependencies:
-
-* OpenSCAD from https://openscad.org
-
-```bash
-sudo apt -y install openscad
-```
-
-* POV-Ray from http://www.povray.org
-
-```bash
-sudo apt -y install povray povray-examples
-```
-
 For development Qt Creator is recommended:
 ```bash
 sudo apt -y install qtcreator
