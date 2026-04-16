@@ -11,3 +11,5 @@ cd ..
 sudo dpkg -i bpp*.deb
 sudo apt -f install
 ```
+
+Run BPP from the Ubuntu program launcher (Windows key + search, type “bpp”).
