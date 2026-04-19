@@ -1,0 +1,1 @@
+Please test it. I can't test the app on MacOS because I don't have a Macintosh computer. – [@koppi](https://github.com/koppi)
