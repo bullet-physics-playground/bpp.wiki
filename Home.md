@@ -4,7 +4,7 @@ A cross-platform physics simulation software for prototyping and experimenting w
 
 ## Table of Contents
 
-- [Basic Usage HOWTO](./Basic-Usage-HOWTO.md)
+- [Basic Usage HOWTO](Basic-Usage-HOWTO)
 - [LUA Bindings Reference](./LUA-Bindings-Reference.md)
 - [Video post processing tools](./Video-post-processing-tools.md)
 - [POV–Ray on Amazon EC2](./POV–Ray-on-Amazon-EC2.md)
