@@ -12,7 +12,7 @@ For Windows 10 / 11, see: https://learn.microsoft.com/en-us/windows/wsl/install 
 
 Install Ubuntu 24.04 and follow the build instructions at https://github.com/bullet-physics-playground/bpp/wiki/Build-on-Ubuntu-24.04
 
-### MXE Cross compile using Linnux
+### MXE Cross compile using Linux
 
 ```bash
 MXE_TARGETS=x86_64-w64-mingw32.static make -j$(nproc) qt5 lua luabind bullet assimp freeglut glew sdl2
