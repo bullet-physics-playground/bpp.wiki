@@ -1,7 +1,7 @@
 ```bash
 sudo apt -y install libbullet-dev libassimp-dev liblua5.1-dev libluabind-dev  \
-                    libqglviewer-headers libqglviewer-dev-qt5 freeglut3-dev libglew-dev \
-                    libsdl2-dev git g++ help2man openscad povray povray-examples
+                    libqglviewer-headers libqglviewer-dev-qt5 libglew-dev \
+                    libsdl2-dev git g++ help2man openscad povray
 ```
 
 For development Qt Creator is recommended:
