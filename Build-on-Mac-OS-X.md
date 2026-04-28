@@ -1,5 +1,5 @@
 ```bash
-brew install qt5 assimp git
+brew install qt5 assimp git cmake
 ```
 
 (WIP)
