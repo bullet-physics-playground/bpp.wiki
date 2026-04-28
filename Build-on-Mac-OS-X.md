@@ -1,1 +1,5 @@
-Please test it. I can't test the app on MacOS because I don't have a Macintosh computer. – [@koppi](https://github.com/koppi)
+```bash
+brew install qt5 assimp git
+```
+
+(WIP)
