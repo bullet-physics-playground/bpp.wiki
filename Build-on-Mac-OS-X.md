@@ -6,9 +6,7 @@ brew install git povray openscad qt5 assimp cmake sdl freeglut
 cd
 git clone https://github.com/bullet-physics-playground/luabind
 cd luabind && mkdir build && cd build
-cmake -DCMAKE_POLICY_VERSION_MINIMUM="3.5" ..
-make
-sudo make install
+cmake -DCMAKE_POLICY_VERSION_MINIMUM="3.5" .. && make && sudo make install
 ```
 
 ```bash
