@@ -12,7 +12,7 @@ make
 
 ```bash
 cd
-git clone https://github.com/GillesDebunne/libQGLViewer.git
+git clone https://github.com/GillesDebunne/libQGLViewer
 cd libQGLViewer/QGLViewer
 qmake && make && sudo make install
 ```
