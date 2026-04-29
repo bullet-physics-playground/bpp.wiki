@@ -1,5 +1,31 @@
 ```bash
-brew install povray openscad qt5 assimp git cmake sdl
+brew install povray openscad qt5 assimp git cmake sdl freeglut
 ```
 
-(WIP)
+```bash
+cd
+git clone https://github.com/bullet-physics-playground/luabind
+cd luabind && mkdir build && cd build
+cmake -DCMAKE_POLICY_VERSION_MINIMUM="3.5" ..
+make
+```
+
+```bash
+cd
+git clone https://github.com/GillesDebunne/libQGLViewer.git
+cd libQGLViewer/QGLViewer
+qmake && make && sudo make install
+```
+
+```bash
+cd
+git clone https://github.com/bullet-physics-playground/bpp
+cd bpp
+qmake && make release
+```
+
+Run bpp:
+
+```bash
+open release/bpp.app
+```
