@@ -21,7 +21,7 @@ ninja
 Download and compile and install libQGlViewer:
 ```bash
 cd
-git clone https://github.com/GillesDebunne/libQGLViewer.git
+git clone https://github.com/GillesDebunne/libQGLViewer
 cd libQGLViewer
 cd QGLViewer
 qmake
