@@ -34,7 +34,7 @@ Download and compile bpp:
 cd
 git clone https://github.com/bullet-physics-playground/bpp
 cd bpp
-qmake
+qmake-qt5
 make
 windeployqt-qt5.exe --release --compiler-runtime --no-angle release/bpp.exe
 cp /mingw64/bin/SDL2.dll release/
