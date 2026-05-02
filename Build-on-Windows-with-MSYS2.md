@@ -24,7 +24,7 @@ cd
 git clone https://github.com/GillesDebunne/libQGLViewer
 cd libQGLViewer
 cd QGLViewer
-qmake
+qmake-qt5
 make
 cp *.dll /mingw64/bin
 ```
@@ -36,6 +36,13 @@ git clone https://github.com/bullet-physics-playground/bpp
 cd bpp
 qmake
 make
+windeployqt-qt5.exe --release --compiler-runtime --no-angle release/bpp.exe
+cp /mingw64/bin/SDL2.dll release/
+cp /mingw64/bin/lua51.dll release/
+cp /mingw64/bin/libLinearMath.dll release/
+cp /mingw64/bin/libBullet* release/
+cp /mingw64/bin/libassimp-6.dll release/
+cp ../libQGLViewer/QGLViewer/QGLViewer3.dll release/
 ```
 
 And run bpp:
