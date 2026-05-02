@@ -49,5 +49,3 @@ And run bpp:
 ```bash
 release/bpp.exe
 ```
-
-WIP: Figure out howto deploy the app (copy dlls and plugins).
