@@ -4,7 +4,7 @@ MSYS2 is a collection of tools and libraries providing you with an easy-to-use e
 
 ![bpp-0.1.6-msys2-x86_64.png](pics/bpp-0.1.6-msys2-x86_64.png)
 
-[Build on Windows with MSYS2](https://github.com/bullet-physics-playground/bpp/wiki/Build-on-Windows-with-MSYS2)
+See: [Build on Windows with MSYS2](https://github.com/bullet-physics-playground/bpp/wiki/Build-on-Windows-with-MSYS2)
 
 ### Windows Subsystem for Linux (WSL)
 
