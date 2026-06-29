@@ -1,8 +1,8 @@
 ![00-hello-cmdline.gif](00-hello-cmdline.gif)
 
-A simple Bullet Physics Playground scene consists of a LUA script that defines the basic objects in the physics world. See [demo/basic/01-hello-cmdline.lua](https://github.com/bullet-physics-playground/bpp/blob/master/demo/basic/01-hello-cmdline.lua) to get started:
+A simple Bullet Physics Playground scene consists of a Lua script that defines the basic objects in the physics world. See [demo/basic/01-hello-cmdline.lua](https://github.com/bullet-physics-playground/bpp/blob/master/demo/basic/01-hello-cmdline.lua) to get started:
 
-#### a white plane in the x-z dimension
+#### A white plane in the x-z dimension
 
 ```lua
 p = Plane(0,1,0,0,100)   -- <x,y,z> up vector, mass, dim (for OpenGL preview)
@@ -10,7 +10,7 @@ p.col = "#fff"           -- white color
 v:add(p)                 -- add it to the bpp view
 ```
 
-#### a red sphere
+#### A red sphere
 
 ```lua
 s = Sphere(1,10)           -- 2 diameter, 10 mass
@@ -19,7 +19,7 @@ s.pos = btVector3(0,10,0)  -- position the sphere 10 units above the plane
 v:add(s)
 ```
 
-#### a camera
+#### A camera
 
 ```lua
 v.cam.pos  = btVector3(100,100,100)   -- cam position
