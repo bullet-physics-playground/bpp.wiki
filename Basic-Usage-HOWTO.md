@@ -68,7 +68,7 @@ Create and display [```01-hello-cmdline.mkv```](https://www.youtube.com/watch?v=
 ffmpeg -y -framerate 25 -pattern_type glob -i '*.png' -c:v libx264 -preset veryslow -qp 0 -r 25 -pix_fmt yuv420p 'anim.mkv'
 mplayer -fs -loop 0 anim.mkv
 ```
-Or, create [```01-hello-cmdline.gif```](01-hello-cmdline.gif) with [ImageMagick®](http://www.imagemagick.org/):
+Or, create ```01-hello-cmdline.gif``` with [ImageMagick®](http://www.imagemagick.org/):
 ```bash
 convert -delay 1 -limit memory 1GiB -loop 0 -layers optimize *.png 01-hello-cmdline.gif
 ```
