@@ -1,23 +1,28 @@
-* [Viewer](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L88-L234) - instance `v` in the LUA script editor
+* [Viewer](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L184-L380) - instance `v` in the LUA script editor
 
 #### Objects
 
-Base class [Object](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/object.cpp#L128-L213), derived classes:
-* [Sphere](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/sphere.cpp#L56-L65)
-* [Cube](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cube.cpp#L62-L72)
-* [Cylinder](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cylinder.cpp#L58-L68)
-* [Plane](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/plane.cpp#L57-L73)
-* [Triangle](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/triangle.cpp#L64-L76)
+Base class [Object](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/object.cpp#L146-L232), derived classes:
+* [Sphere](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/sphere.cpp#L56-L66)
+* [Cube](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cube.cpp#L61-L72)
+* [Cylinder](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cylinder.cpp#L58-L69)
+* [Plane](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/plane.cpp#L54-L71)
+* [Triangle](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/triangle.cpp#L61-L74)
+* [Cone](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cone.cpp#L67-L79)
+* [SoftBody](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/softbody.cpp#L88-L144) - a Bullet `btSoftBody` cloth patch (see [RigidSoftContact](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/rigidsoftcontact.cpp#L31-L44) below for its rigid-body contact reports)
+* [Terrain](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/terrain.cpp#L119-L129) - a static `btBvhTriangleMeshShape` built up triangle by triangle
 
-Base class [Mesh](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/mesh.cpp#L205-L219) derived classes:
-* [OpenSCAD](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/openscad.cpp#L163-L169)
+Base class [Mesh](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/mesh.cpp#L293-L310) derived classes:
+* [OpenSCAD](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/openscad.cpp#L178-L185)
 
 #### Helper classes
 
-* [Cam](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cam.cpp#L35-L76)
-* [Palette](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/palette.cpp#L102-L110)
-* [QColor](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L202-L210)
-* [JoystickInfo](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L217-L234)
+* [Cam](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cam.cpp#L55-L99)
+* [Palette](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/palette.cpp#L104-L113)
+* [QColor](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L334-L343)
+* [JoystickInfo](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L350-L368)
+* [SpaceNavigatorAxes](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L370-L379)
+* [RigidSoftContact](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/rigidsoftcontact.cpp#L31-L44) - one row of `SoftBody:getContact(i)`, describing a soft-body node's contact against a rigid body
 
 #### Bullet Physics bindings
 
@@ -26,20 +31,25 @@ Base class [Mesh](https://github.com/bullet-physics-playground/bpp/blob/master/s
 ## registered classes
 
 ### BPP classes
-* [Viewer](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L88-L198)
-* [Object](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/object.cpp#L128-L213)
-* [Objects](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/objects.cpp#L18-L24)
-* [Sphere](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/sphere.cpp#L56-L65)
-* [Cube](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cube.cpp#L62-L72)
-* [Cylinder](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cylinder.cpp#L58-L68)
-* [Plane](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/plane.cpp#L57-L73)
-* [Triangle](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/triangle.cpp#L64-L76)
-* [Mesh](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/mesh.cpp#L205-L219)
-* [OpenSCAD](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/openscad.cpp#L163-L169)
-* [Cam](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cam.cpp#L35-L76)
-* [Palette](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/palette.cpp#L102-L110)
-* [QColor](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L202-L210)
-* [JoystickInfo](https://github.com/bullet-physics-playground/bpp/blob/master/src/joystick/joystickinfo.cpp)
+* [Viewer](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L184-L380)
+* [Object](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/object.cpp#L146-L232)
+* [Objects](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/objects.cpp#L16-L23)
+* [Sphere](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/sphere.cpp#L56-L66)
+* [Cube](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cube.cpp#L61-L72)
+* [Cylinder](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cylinder.cpp#L58-L69)
+* [Plane](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/plane.cpp#L54-L71)
+* [Triangle](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/triangle.cpp#L61-L74)
+* [Cone](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cone.cpp#L67-L79)
+* [Mesh](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/mesh.cpp#L293-L310)
+* [OpenSCAD](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/openscad.cpp#L178-L185)
+* [SoftBody](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/softbody.cpp#L88-L144)
+* [RigidSoftContact](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/rigidsoftcontact.cpp#L31-L44)
+* [Terrain](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/terrain.cpp#L119-L129)
+* [Cam](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cam.cpp#L55-L99)
+* [Palette](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/palette.cpp#L104-L113)
+* [QColor](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L334-L343)
+* [JoystickInfo](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L350-L368)
+* [SpaceNavigatorAxes](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L370-L379)
 
 ### Bullet Physics classes
 * [btBoxShape](https://pybullet.org/Bullet/BulletFull/classbtBoxShape.html)
@@ -47,7 +57,6 @@ Base class [Mesh](https://github.com/bullet-physics-playground/bpp/blob/master/s
 * [btRigidBody](https://pybullet.org/Bullet/BulletFull/classbtRigidBody.html)
 * [btTransform](https://pybullet.org/Bullet/BulletFull/classbtTransform.html)
 * [btWheelInfo](https://pybullet.org/Bullet/BulletFull/classbtWheelInfo.html)
-* [JoystickInfo](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/joystickinfo.cpp)
 * [btConeShapeX](https://pybullet.org/Bullet/BulletFull/classbtConeShapeX.html)
 * [btConeShapeZ](https://pybullet.org/Bullet/BulletFull/classbtConeShapeZ.html)
 * [btEmptyShape](https://pybullet.org/Bullet/BulletFull/classbtEmptyShape.html)
@@ -82,6 +91,10 @@ Base class [Mesh](https://github.com/bullet-physics-playground/bpp/blob/master/s
 * [btConvexInternalShape](https://pybullet.org/Bullet/BulletFull/classbtConvexInternalShape.html)
 * [btUniformScalingShape](https://pybullet.org/Bullet/BulletFull/classbtUniformScalingShape.html)
 * [btUniversalConstraint](https://pybullet.org/Bullet/BulletFull/classbtUniversalConstraint.html)
+* [btGearConstraint](https://pybullet.org/Bullet/BulletFull/classbtGearConstraint.html)
+* [btFixedConstraint](https://pybullet.org/Bullet/BulletFull/classbtFixedConstraint.html)
+* [btHinge2Constraint](https://pybullet.org/Bullet/BulletFull/classbtHinge2Constraint.html)
+* [btGeneric6DofSpring2Constraint](https://pybullet.org/Bullet/BulletFull/classbtGeneric6DofSpring2Constraint.html)
 * [btGImpactShapeInterface](https://pybullet.org/Bullet/BulletFull/classbtGImpactShapeInterface.html)
 * [btGeneric6DofConstraint](https://pybullet.org/Bullet/BulletFull/classbtGeneric6DofConstraint.html)
 * [btPoint2PointConstraint](https://pybullet.org/Bullet/BulletFull/classbtPoint2PointConstraint.html)
@@ -97,10 +110,10 @@ Base class [Mesh](https://github.com/bullet-physics-playground/bpp/blob/master/s
 * [btAABB](https://pybullet.org/Bullet/BulletFull/classbtAABB.html)
 * [btVector3](https://pybullet.org/Bullet/BulletFull/classbtVector3.html)
 * [btVector4](https://pybullet.org/Bullet/BulletFull/classbtVector4.html)
+* [btMatrix3x3](https://pybullet.org/Bullet/BulletFull/classbtMatrix3x3.html)
 * [btRigidBodyConstructionInfo](https://pybullet.org/Bullet/BulletFull/classbtRigidBodyConstructionInfo.html)
 * [btVehicleTuning](https://pybullet.org/Bullet/BulletFull/classbtVehicleTuning.html)
-* [Camera](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cam.cpp)
-* [class_info_data](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/class_info_data.cpp)
+* [Camera](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cam.cpp#L58-L61) (qglviewer::Camera, the base class [Cam](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cam.cpp#L55-L99) extends)
 
 ## class details
 
@@ -114,6 +127,10 @@ Base class [Mesh](https://github.com/bullet-physics-playground/bpp/blob/master/s
     * getCam() -> Cam*
     * add(Object*)
     * remove(Object*) -> Object*
+    * setTau(btScalar) - overall constraint solver Tau (see [Stepping the World](http://bulletphysics.org/mediawiki-1.5.8/index.php/Stepping_the_World))
+    * setErp(btScalar)
+    * setErp2(btScalar)
+    * setCfm(btScalar)
     * addConstraint(btTypedConstraint*)
     * removeConstraint(btTypedConstraint*) -> btTypedConstraint*
     * createVehicleRaycaster() -> btVehicleRaycaster*
@@ -128,6 +145,13 @@ Base class [Mesh](https://github.com/bullet-physics-playground/bpp/blob/master/s
     * preStop(function)
     * onCommand(function)
     * onJoystick(function)
+    * onSpaceNavigator(function)
+    * cycleObject(function)
+    * onParamChanged(function)
+    * addParam(string name, QVariant value) - registers a live-tunable script param
+    * addParam(string name, btScalar value, btScalar min, btScalar max) - same, as a bounded slider
+    * getParam(string name) -> QVariant
+    * getParams() -> table&lt;string, QVariant&gt;
     * savePrefs()
     * loadPrefs()
     * clearDebugText()
@@ -136,6 +160,13 @@ Base class [Mesh](https://github.com/bullet-physics-playground/bpp/blob/master/s
   * properties:
       * cam Cam*
       * gravity btVector3
+      * showConstraints bool - toggles the [constraint debug-draw overlay](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L2099-L2265) (orange axes/points/frames on every added btTypedConstraint)
+      * snMode int - SpaceNavigator 3D-mouse navigation mode
+      * snLockHorizon bool
+      * snAutoFlySpeed bool
+      * snShowOrbitAxis bool
+      * snZoomForward bool
+      * snPanZoom bool
       * timeStep btScalar
       * maxSubSteps int
       * fixedTimeStep btScalar
@@ -239,11 +270,24 @@ Base class [Mesh](https://github.com/bullet-physics-playground/bpp/blob/master/s
       * Triangle(btVector3 p0, btVector3 p1, btVector3 p2, btScalar mass)
   * operators: tostring
 
+* **Cone** (inherits Object)
+  * constructors:
+      * Cone()
+      * Cone(btScalar radius)
+      * Cone(btScalar radius, btScalar height)
+      * Cone(btScalar radius, btScalar height, btScalar mass)
+  * properties:
+      * radius btScalar
+      * height btScalar
+  * operators: tostring
+
 * **Mesh** (inherits Object)
   * constructors:
       * Mesh()
       * Mesh(string filename)
+      * Mesh(string filename, bool centerOfMass)
       * Mesh(string filename, btScalar mass)
+      * Mesh(string filename, btScalar mass, bool centerOfMass)
   * properties:
       * shape btGImpactMeshShape*
       * mesh btTriangleMesh*
@@ -251,7 +295,63 @@ Base class [Mesh](https://github.com/bullet-physics-playground/bpp/blob/master/s
 
 * **OpenSCAD** (inherits Mesh)
   * constructors:
-      * OpenSCAD(string sdl, btScalar mass)
+      * OpenSCAD(string sdl, btScalar mass, bool centerOfMass)
+  * operators: tostring
+
+* **SoftBody** (inherits Object)
+  * a Bullet `btSoftBody` cloth patch; shadows Object's rigid-body-oriented `pos`/`mass` since a soft body has no single rigid transform
+  * constructors:
+      * SoftBody() - a 2x2 patch, 10x10 resolution, mass 1
+      * SoftBody(btScalar width, btScalar height)
+      * SoftBody(btScalar width, btScalar height, btScalar mass)
+      * SoftBody(btScalar width, btScalar height, int resX, int resY, btScalar mass, int fixeds) - `fixeds` is a bitmask (1/2/4/8) pinning the patch's four corners
+  * methods:
+    * getContact(int i) -> RigidSoftContact
+    * translate(btVector3)
+    * rotate(btQuaternion)
+    * scale(btVector3)
+    * addForce(btVector3) - applied to every node
+    * addForce(btVector3 force, int node) - applied to one node
+    * fixNode(int node) - pins a node in place (zero mass)
+    * setNodeMass(int node, btScalar mass)
+    * getNodePosition(int node) -> btVector3
+    * appendAnchor(int node, btRigidBody*)
+    * appendAnchor(int node, btRigidBody*, bool disableCollision)
+  * properties:
+      * pos btVector3 - centroid (overrides Object's rigid-body `pos`)
+      * mass btScalar - total mass, redistributed across every node (overrides Object's rigid-body `mass`)
+      * stiffness btScalar - linear/angular stiffness of material 0
+      * pressure btScalar
+      * damping btScalar
+      * iterations int - position-solver iterations
+      * self_collision bool
+      * nodeCount int (read-only)
+      * faceCount int (read-only)
+      * contactCount int (read-only) - number of live RigidSoftContact entries this step
+  * operators: tostring
+
+* **RigidSoftContact**
+  * one row of `SoftBody:getContact(i)`: a soft-body node's contact against a rigid body
+  * constructors:
+      * RigidSoftContact()
+  * properties:
+      * node int (read-only) - soft-body node index
+      * body btRigidBody* (read-only) - the rigid body in contact
+      * pos btVector3 (read-only) - contact point (the soft-body node's position)
+      * normal btVector3 (read-only)
+      * offset btScalar (read-only)
+      * friction btScalar (read-only)
+      * hardness btScalar (read-only)
+  * operators: tostring (no equality operator registered)
+
+* **Terrain** (inherits Object)
+  * a static `btBvhTriangleMeshShape`, built up triangle by triangle then baked with `build()`
+  * constructors:
+      * Terrain()
+  * methods:
+    * addTriangle(btVector3 v0, btVector3 v1, btVector3 v2)
+    * build() - bakes the accumulated triangles into the BVH shape and a mass-0 rigid body; call once after all addTriangle() calls
+    * getNumTriangles() -> int
   * operators: tostring
 
 * **Camera**
@@ -318,6 +418,19 @@ Base class [Mesh](https://github.com/bullet-physics-playground/bpp/blob/master/s
       * triggeredButton3 bool
   * operators: tostring
 
+* **SpaceNavigatorAxes**
+  * the 6 raw axis readings passed to a `v:onSpaceNavigator(function)` callback
+  * constructors:
+      * SpaceNavigatorAxes()
+  * properties (read-write):
+      * x btScalar
+      * y btScalar
+      * z btScalar
+      * rx btScalar
+      * ry btScalar
+      * rz btScalar
+  * operators: tostring, ==
+
 ### Bullet Physics classes
 
 * **btVector3**
@@ -380,18 +493,41 @@ Base class [Mesh](https://github.com/bullet-physics-playground/bpp/blob/master/s
     * invalidate
     * merge
 
+* **btMatrix3x3**
+  * constructors:
+      * btMatrix3x3()
+      * btMatrix3x3(btScalar xx, btScalar xy, btScalar xz, btScalar yx, btScalar yy, btScalar yz, btScalar zx, btScalar zy, btScalar zz)
+      * btMatrix3x3(btVector3 row0, btVector3 row1, btVector3 row2)
+  * methods:
+    * getColumn
+    * getRow
+    * setEulerZYX
+    * setEulerYPR
+    * getRotation
+    * inverse
+    * transpose
+    * determinant
+    * tdotx
+    * tdoty
+    * tdotz
+  * properties:
+      * x btVector3 (read-only, alias for getColumn)
+  * operators: tostring, ==
+
 * **btQuaternion**
   * constructors:
       * btQuaternion()
-      * btQuaternion(btVector3 axis, btScalar angle)
+      * btQuaternion(btScalar x, btScalar y, btScalar z)
       * btQuaternion(btScalar x, btScalar y, btScalar z, btScalar w)
+      * btQuaternion(btVector3 axis, btScalar angle)
   * methods:
     * angle
+    * angleShortestPath
     * dot
     * farthest
     * getAngle
+    * getAngleShortestPath
     * getAxis
-    * getIdentity
     * getW
     * getX
     * getY
@@ -402,11 +538,14 @@ Base class [Mesh](https://github.com/bullet-physics-playground/bpp/blob/master/s
     * nearest
     * normalize
     * normalized
+    * safeNormalize
     * setEuler
     * setEulerZYX
     * setMax
     * setMin
-    * setRotation
+    * setRotation(btVector3 axis, btScalar angle)
+    * setValue(btScalar x, btScalar y, btScalar z, btScalar w)
+    * setValue(btScalar x, btScalar y, btScalar z)
     * setW
     * setX
     * setY
@@ -416,12 +555,14 @@ Base class [Mesh](https://github.com/bullet-physics-playground/bpp/blob/master/s
     * x
     * y
     * z
+  * operators: +, -, *, /, unary -, ==, tostring
 
 * **btTransform**
   * constructors:
       * btTransform()
       * btTransform(btQuaternion, btVector3)
   * methods:
+    * getBasis() -> btMatrix3x3
     * getIdentity
     * getOpenGLMatrix
     * getRotation
@@ -956,6 +1097,61 @@ Base class [Mesh](https://github.com/bullet-physics-playground/bpp/blob/master/s
     * setAxis
     * setUpperLimit
     * setLowerLimit
+
+* **btGearConstraint** (inherits btTypedConstraint)
+  * constructors:
+      * btGearConstraint(btRigidBody&amp;, btRigidBody&amp;, btVector3 axisA, btVector3 axisB, btScalar ratio)
+  * methods:
+    * setAxisA
+    * setAxisB
+    * setRatio
+    * getAxisA
+    * getAxisB
+    * getRatio
+
+* **btGeneric6DofSpring2Constraint** (inherits btTypedConstraint)
+  * a rewritten, more accurate/stable 6-DOF spring constraint -- a separate class hierarchy from btGeneric6DofConstraint/btGeneric6DofSpringConstraint above, not derived from either; base class of btFixedConstraint and btHinge2Constraint below
+  * constructors:
+      * btGeneric6DofSpring2Constraint(btRigidBody&amp;, btRigidBody&amp;, btTransform frameInA, btTransform frameInB)
+  * methods:
+    * setLinearUpperLimit
+    * setLinearLowerLimit
+    * setAngularUpperLimit
+    * setAngularLowerLimit
+    * setLimit(int axis, btScalar lo, btScalar hi)
+    * setAxis(btVector3 axis1, btVector3 axis2)
+    * setBounce(int axis, btScalar bounce)
+    * enableMotor(int axis, bool onOff)
+    * setServo(int axis, bool onOff)
+    * setTargetVelocity(int axis, btScalar velocity)
+    * setServoTarget(int axis, btScalar target)
+    * setMaxMotorForce(int axis, btScalar force)
+    * enableSpring(int axis, bool onOff)
+    * setStiffness(int axis, btScalar stiffness)
+    * setDamping(int axis, btScalar damping)
+    * setEquilibriumPoint()
+    * setEquilibriumPoint(int axis)
+    * setEquilibriumPoint(int axis, btScalar val)
+    * setParam
+
+* **btFixedConstraint** (inherits btGeneric6DofSpring2Constraint)
+  * welds rbA/rbB rigidly together at their relative frameInA/frameInB offset, removing all 6 relative degrees of freedom -- unlike btPoint2PointConstraint (locks position only) or a mass-0 body (immovable, not jointed to another dynamic body)
+  * constructors:
+      * btFixedConstraint(btRigidBody&amp;, btRigidBody&amp;, btTransform frameInA, btTransform frameInB)
+
+* **btHinge2Constraint** (inherits btGeneric6DofSpring2Constraint)
+  * a suspension joint (as in ODE's Hinge2): 2 angular DOFs (steering around axis1, wheel spin around axis2, which must be orthogonal) plus 1 linear DOF along axis1 for suspension travel
+  * constructors:
+      * btHinge2Constraint(btRigidBody&amp;, btRigidBody&amp;, btVector3 anchor, btVector3 axis1, btVector3 axis2)
+  * methods:
+    * getAnchor -> btVector3
+    * getAnchor2 -> btVector3
+    * getAxis1 -> btVector3
+    * getAxis2 -> btVector3
+    * getAngle1
+    * getAngle2
+    * setUpperLimit(btScalar)
+    * setLowerLimit(btScalar)
 
 * **btVehicleRaycaster**
   * (no methods or properties registered)
