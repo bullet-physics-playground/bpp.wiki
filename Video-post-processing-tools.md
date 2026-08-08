@@ -10,9 +10,4 @@ $ convert -average bricks-24{0,1,2}.png bricks-motion.png
 
 ### Movies
 
-See
-* https://github.com/slowmoVideo
-
-###
-
-* ..
+See the [slowmoVideo](https://github.com/slowmoVideo) project.

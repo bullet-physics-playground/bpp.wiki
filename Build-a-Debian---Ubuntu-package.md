@@ -1,4 +1,4 @@
-Build and install a Debian / Ubuntu package
+Build and install a Debian/Ubuntu package:
 
 ```bash
 sudo apt -qq -y install devscripts equivs
@@ -12,4 +12,4 @@ sudo dpkg -i bpp*.deb
 sudo apt -f install
 ```
 
-Run BPP from the Ubuntu program launcher (Windows key + search, type “bpp”).
+Then run BPP from the Ubuntu program launcher (Windows key + search, type “bpp”).

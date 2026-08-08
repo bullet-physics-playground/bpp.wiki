@@ -2,7 +2,7 @@
 
 To create a dedicated EC2 instance for POV-Ray 3.7 with Ubuntu 14.04 LTS:
 
-* Sign in to Amazon Web Services (AWS) Console at https://aws.amazon.com : 
+* Sign in to the Amazon Web Services (AWS) Console at https://aws.amazon.com:
 
 ![AWS Console](pics/aws-console.png)
 
@@ -52,7 +52,7 @@ Host ec2
 
 * Check that ssh works.
 
-  You now should be able to login to the EC2 instance without entering a password:
+  You should now be able to log in to the EC2 instance without entering a password:
 
 ```bash
 $ ssh ec2
@@ -73,7 +73,7 @@ $ cd ~/bpp/exports/00-hello
 $ make ec2-up
 ```
 
-* Login to the EC2 instance and start the rendering process in a screen session:
+* Log in to the EC2 instance and start the rendering process in a screen session:
 
 ```bash
 $ ssh ec2

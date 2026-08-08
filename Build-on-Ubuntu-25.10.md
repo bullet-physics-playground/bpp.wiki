@@ -1,42 +1,34 @@
-**TODO**: On Ubuntu 25.10, Wayland is the default windowing system and libQGLViewer is not yet patched to run on it.
+> **Known issue:** Ubuntu 25.10 defaults to Wayland, and libQGLViewer has not yet been patched to support it. Until that is fixed, prefer [Build on Ubuntu 26.04](Build-on-Ubuntu-26.04) or run under Xorg.
 
+Install the build dependencies:
 ```bash
 sudo apt -y install libbullet-dev libassimp-dev liblua5.1-dev libluabind-dev  \
                     libqglviewer-headers libqglviewer-dev-qt5 libglew-dev \
-                    libsdl2-dev git g++ libqscintilla2-qt5-dev help2man openscad povray
+                    libsdl2-dev git g++ help2man openscad povray
 ```
 
-For development Qt Creator is recommended:
+For development, Qt Creator is recommended:
 ```bash
 sudo apt -y install qtcreator
 ```
 
 Build and run BPP within Qt Creator:
 ```bash
-git clone https://github.com/bullet-physics-playground/bpp
+git clone https://github.com/bullet-physics-playground/bpp --depth=1
 cd bpp
 qtcreator bpp.pro
 ```
 
-Build and run BPP from command-line:
+Build and run BPP from the command line:
 ```bash
-git clone https://github.com/bullet-physics-playground/bpp
+git clone https://github.com/bullet-physics-playground/bpp --depth=1
 cd bpp
 QT_SELECT=qt5 qmake CONFIG+=debug_and_release
-make -j $(nproc)
-release/bpp
+make -j $(nproc) debug
+make -j $(nproc) release
+
+debug/bpp     # run the debug build
+release/bpp   # run the release build
 ```
 
-Or build and install a Debian package:
-```bash
-sudo apt -qq -y install devscripts equivs
-mk-build-deps -i -s sudo -t "apt --yes --no-install-recommends"
-TARGET=$(. /etc/lsb-release && echo $DISTRIB_CODENAME)
-VERSION="$(git describe --tags | sed -e "s/^v//" -e "s/-/+git/")"
-dch --create --distribution ${TARGET} --package bpp --newversion ${VERSION}~${TARGET}1 "Automatic build from Github"
-dpkg-buildpackage -b -rfakeroot -us -uc
-cd ..
-sudo dpkg -i bpp*.deb
-sudo apt -f install
-```
-And run BPP from the Ubuntu program launcher (Windows key + search, type “bpp”).
+Alternatively, build and install a `.deb` package: see [Build a Debian/Ubuntu package](Build-a-Debian---Ubuntu-package).
