@@ -2,8 +2,6 @@
 
 MSYS2 is a collection of tools and libraries that provide an easy-to-use environment for building, installing, and running native Windows software.
 
-![bpp-0.1.6-msys2-x86_64.png](pics/bpp-0.1.6-msys2-x86_64.png)
-
 See [Build on Windows with MSYS2](Build-on-Windows-with-MSYS2).
 
 ### Windows Subsystem for Linux (WSL)
