@@ -47,3 +47,8 @@ Then run bpp:
 ```bash
 release/bpp.exe
 ```
+
+Build the bpp installer (optional):
+```bash
+makensis.exe bpp.nsi
+```
