@@ -32,3 +32,46 @@ release/bpp   # run the release build
 ```
 
 Alternatively, build and install a `.deb` package: see [Build a Debian/Ubuntu package](Build-a-Debian---Ubuntu-package).
+
+## Optional: enable in-process POV-Ray rendering (`USE_VFE`)
+
+By default, F6 quick-render shells out to the external `povray` binary. An
+experimental `USE_VFE` build flag instead embeds POV-Ray's own VFE (Virtual
+Front End) API directly into bpp, giving F6 an in-process live preview and a
+real cancel (Esc) instead of only killing a subprocess. It requires building
+POV-Ray from source as a sibling checkout next to `bpp/` — the system
+`povray` package installed above isn't enough on its own.
+
+Install the packages needed to build POV-Ray from source:
+```bash
+sudo apt -y install autoconf automake libtool pkg-config \
+                    libboost-dev libboost-date-time-dev \
+                    zlib1g-dev libpng-dev libjpeg-dev libtiff-dev
+```
+
+Clone POV-Ray as a sibling checkout of `bpp/` (not inside it) and configure it:
+```bash
+cd ..
+git clone https://github.com/POV-Ray/povray --depth=1
+cd povray/unix
+./prebuild.sh
+cd ..
+./configure
+cd ../bpp
+```
+
+Build the Linux VFE static library, then bpp itself with `USE_VFE=1`:
+```bash
+cd povray-linux
+qmake povvfe.pro
+make -j $(nproc)
+cd ..
+
+QT_SELECT=qt5 qmake "USE_VFE=1" CONFIG+=debug_and_release
+make -j $(nproc) debug
+make -j $(nproc) release
+```
+
+See [`povray-linux/README.md`](https://github.com/bullet-physics-playground/bpp/blob/master/povray-linux/README.md)
+in the bpp repo for build gotchas (qmake source-file collisions, required
+AVX/FMA compiler flags) if something goes wrong.

@@ -52,3 +52,37 @@ Build the bpp installer (optional):
 ```bash
 makensis.exe bpp.nsi
 ```
+
+## Optional: enable in-process POV-Ray rendering (`USE_VFE`)
+
+Experimental, and — unlike the Linux build — untested beyond compiling; see
+[`povray-mingw/README.md`](https://github.com/bullet-physics-playground/bpp/blob/master/povray-mingw/README.md)
+in the bpp repo for the full picture, including the AGPLv3/LGPL licensing
+implications of statically linking POV-Ray's core into bpp.
+
+Install the extra MinGW-w64 packages POV-Ray's core needs (`boost` is
+already covered by the packages installed above):
+```bash
+pacman -S --needed mingw-w64-x86_64-zlib mingw-w64-x86_64-libpng \
+                    mingw-w64-x86_64-libjpeg-turbo mingw-w64-x86_64-libtiff \
+                    mingw-w64-x86_64-pkgconf
+```
+
+Clone POV-Ray as a sibling checkout of `bpp/` (not inside it) — no configure
+step is needed on Windows, unlike on Linux:
+```bash
+cd
+git clone https://github.com/POV-Ray/povray --depth=1
+```
+
+Build the Windows VFE static library, then bpp itself with `USE_VFE=1`
+(`povray-mingw/` has more than one `.pro` file, so name `povvfe.pro`
+explicitly):
+```bash
+cd bpp/povray-mingw
+qmake-qt5 povvfe.pro
+mingw32-make -j4
+cd ..
+qmake-qt5 "USE_VFE=1"
+mingw32-make
+```
