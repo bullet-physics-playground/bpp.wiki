@@ -15,3 +15,8 @@ Pick the build instructions for your distribution:
 
 * [Build on Ubuntu 24.04](Build-on-Ubuntu-24.04) (deprecated)
 * [Build on Ubuntu 26.04](Build-on-Ubuntu-26.04) (recommended)
+
+## Other platforms
+
+* [Build on Mac OS X](Build-on-Mac-OS-X)
+* [Build on Windows](Build-on-Windows)
