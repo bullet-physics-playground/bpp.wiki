@@ -1,3 +1,7 @@
+> **Prebuilt binaries:** every [tagged release](https://github.com/bullet-physics-playground/bpp/releases)
+> includes an installer, `bpp-<version>-win-x64.exe` -- download and run it
+> directly if you don't need to build from source.
+
 Install MSYS2 from https://www.msys2.org/. For background on setting up a MinGW toolchain, see https://gist.github.com/Bluexin/1c58d9b6d707f755b66a94314e3dfd32.
 
 Next, run:
