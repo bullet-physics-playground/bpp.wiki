@@ -1,3 +1,8 @@
+> **Prebuilt packages:** every [tagged release](https://github.com/bullet-physics-playground/bpp/releases)
+> includes a `.deb` for each distribution/architecture below -- download and
+> `sudo apt install ./bpp_*.deb` directly if you don't need to build from
+> source.
+
 Pick the build instructions for your distribution:
 
 ## Debian

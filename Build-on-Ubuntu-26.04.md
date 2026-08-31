@@ -1,5 +1,10 @@
 This is the currently recommended Ubuntu release for building bpp.
 
+> **Prebuilt package:** every [tagged release](https://github.com/bullet-physics-playground/bpp/releases)
+> includes `bpp_<version>-1resolute_amd64.deb` (and `arm64`) -- download and
+> `sudo apt install ./bpp_*.deb` directly if you don't need to build from
+> source.
+
 Install the build dependencies:
 ```bash
 sudo apt -y install libbullet-dev libassimp-dev liblua5.1-dev libluabind-dev  \
