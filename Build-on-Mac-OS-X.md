@@ -56,4 +56,32 @@ Or on older Macs install the build dependencies with [MacPorts](https://macports
 sudo port install git povray openscad qt5 cmake bullet lua boost libsdl2 libsdl2_mixer freeglut
 ```
 
-WIP
+Clone and build the luabind fork bpp depends on:
+```bash
+cd
+git clone https://github.com/bullet-physics-playground/luabind --depth=1
+cd luabind && mkdir build && cd build
+cmake -DCMAKE_POLICY_VERSION_MINIMUM="3.5" ..
+make && sudo make install
+```
+
+Clone and build libQGLViewer:
+```bash
+cd
+git clone https://github.com/GillesDebunne/libQGLViewer --depth=1
+cd libQGLViewer/QGLViewer
+/opt/local/libexec/qt5/bin/qmake && make && sudo make install
+```
+
+Clone and build bpp:
+```bash
+cd
+git clone https://github.com/bullet-physics-playground/bpp --depth=1
+cd bpp
+/opt/local/libexec/qt5/bin/qmake && make release
+```
+
+Run bpp:
+```bash
+open release/bpp.app
+```
