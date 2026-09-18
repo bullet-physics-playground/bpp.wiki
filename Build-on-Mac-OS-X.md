@@ -14,6 +14,11 @@ Qt versions may be installed too), so add it for the rest of these steps:
 export PATH="$(brew --prefix qt@5)/bin:$PATH"
 ```
 
+Or on older Macs install the build dependencies with [MacPorts](https://macports.org):
+```bash
+sudo port install git povray openscad qt5 cmake bullet lua boost libsdl2 libsdl2_mixer freeglut
+```
+
 Clone and build the luabind fork bpp depends on. `CMAKE_INSTALL_PREFIX` needs
 to be set explicitly to Homebrew's own prefix -- CMake otherwise defaults to
 `/usr/local`, which isn't where Homebrew lives on Apple Silicon
