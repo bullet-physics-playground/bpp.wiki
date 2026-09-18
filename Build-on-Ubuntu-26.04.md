@@ -9,7 +9,7 @@ Install the build dependencies:
 ```bash
 sudo apt -y install libbullet-dev libassimp-dev liblua5.1-dev libluabind-dev  \
                     libqglviewer-headers libqglviewer-dev-qt5 libglew-dev \
-                    libsdl2-dev git g++ help2man openscad povray
+                    libsdl2-dev libsdl2-mixer-dev git g++ help2man openscad povray
 ```
 
 For development, Qt Creator is recommended:
