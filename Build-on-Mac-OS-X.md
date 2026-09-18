@@ -5,7 +5,7 @@
 
 Install the build dependencies with [Homebrew](https://brew.sh/):
 ```bash
-brew install git povray openscad qt@5 assimp cmake bullet lua boost sdl2 sdl12-compat freeglut
+brew install git povray openscad qt@5 assimp cmake bullet lua boost sdl2 sdl12-compat sdl2_mixer freeglut
 ```
 
 `qt@5` is keg-only (Homebrew won't put it on `PATH` automatically, since other
