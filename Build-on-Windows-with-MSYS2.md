@@ -39,7 +39,10 @@ cd bpp
 qmake-qt5
 make
 windeployqt-qt5.exe --release --compiler-runtime --angle release/bpp.exe
+cp /mingw64/bin/libjpeg-8.dll release/
+cp /mingw64/bin/libtiff-6.dll release/
 cp /mingw64/bin/SDL2.dll release/
+cp /mingw64/bin/SDL2_mixer.dll release/
 cp /mingw64/bin/lua51.dll release/
 cp /mingw64/bin/libLinearMath.dll release/
 cp /mingw64/bin/libBullet* release/
