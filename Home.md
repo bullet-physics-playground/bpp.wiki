@@ -1,6 +1,6 @@
 # Bullet Physics Playground (bpp)
 
-A cross-platform physics simulation software for prototyping and experimenting with [Bullet Physics](http://bulletphysics.org). It combines a real-time OpenGL-based GUI for visualization with a command-line interface for batch processing and scripting.
+A cross-platform physics simulation software for prototyping and experimenting with [Bullet Physics](https://github.com/bulletphysics/bullet3). It combines a real-time OpenGL-based GUI for visualization with a command-line interface for batch processing and scripting.
 
 ## Table of Contents
 

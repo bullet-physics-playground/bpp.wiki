@@ -1,8 +1,8 @@
-* [Viewer](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L299-L522) - instance `v` in the LUA script editor
+* [Viewer](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L298-L521) - instance `v` in the LUA script editor
 
 #### Objects
 
-Base class [Object](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/object.cpp#L156-L253), derived classes:
+Base class [Object](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/object.cpp#L165-L262), derived classes:
 * [Sphere](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/sphere.cpp#L61-L71)
 * [Cube](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cube.cpp#L66-L77)
 * [Cylinder](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cylinder.cpp#L63-L74)
@@ -21,9 +21,9 @@ Every Object (and so every class above) can also be wrapped in an image texture 
 
 * [Cam](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cam.cpp#L84-L128)
 * [Palette](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/palette.cpp#L115-L124)
-* [QColor](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L476-L485)
-* [JoystickInfo](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L492-L510)
-* [SpaceNavigatorAxes](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L512-L521)
+* [QColor](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L475-L484)
+* [JoystickInfo](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L492-L509)
+* [SpaceNavigatorAxes](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L511-L520)
 * [RigidSoftContact](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/rigidsoftcontact.cpp#L36-L49) - one row of `SoftBody:getContact(i)`, describing a soft-body node's contact against a rigid body
 
 Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewer instance `v` itself (`v:loadSound()`/`v:playSound()`) rather than a dedicated Sound class - see Viewer's methods below. Likewise, per-step rigid-body contacts are read through `v:eachContact(function)`, not a bound contact-manifold class.
@@ -35,8 +35,8 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
 ## registered classes
 
 ### BPP classes
-* [Viewer](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L299-L522)
-* [Object](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/object.cpp#L156-L253)
+* [Viewer](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L298-L521)
+* [Object](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/object.cpp#L165-L262)
 * [Sphere](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/sphere.cpp#L61-L71)
 * [Cube](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cube.cpp#L66-L77)
 * [Cylinder](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cylinder.cpp#L63-L74)
@@ -50,9 +50,9 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
 * [Terrain](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/terrain.cpp#L206-L224)
 * [Cam](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cam.cpp#L84-L128)
 * [Palette](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/palette.cpp#L115-L124)
-* [QColor](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L476-L485)
-* [JoystickInfo](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L492-L510)
-* [SpaceNavigatorAxes](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L512-L521)
+* [QColor](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L475-L484)
+* [JoystickInfo](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L492-L509)
+* [SpaceNavigatorAxes](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L511-L520)
 
 ### Bullet Physics classes
 * [btBoxShape](https://pybullet.org/Bullet/BulletFull/classbtBoxShape.html)
@@ -69,7 +69,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
 * [btSphereShape](https://pybullet.org/Bullet/BulletFull/classbtSphereShape.html)
 * [btCapsuleShape](https://pybullet.org/Bullet/BulletFull/classbtCapsuleShape.html)
 * [btConcaveShape](https://pybullet.org/Bullet/BulletFull/classbtConcaveShape.html)
-* [btTriangleMesh](https://pybullet.org/Bullet/Bullet/BulletFull/classbtTriangleMesh.html)
+* [btTriangleMesh](https://pybullet.org/Bullet/BulletFull/classbtTriangleMesh.html)
 * [btCapsuleShapeX](https://pybullet.org/Bullet/BulletFull/classbtCapsuleShapeX.html)
 * [btCapsuleShapeZ](https://pybullet.org/Bullet/BulletFull/classbtCapsuleShapeZ.html)
 * [btCompoundShape](https://pybullet.org/Bullet/BulletFull/classbtCompoundShape.html)
@@ -120,7 +120,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
 * [btMatrix3x3](https://pybullet.org/Bullet/BulletFull/classbtMatrix3x3.html)
 * [btRigidBodyConstructionInfo](https://pybullet.org/Bullet/BulletFull/classbtRigidBodyConstructionInfo.html)
 * [btVehicleTuning](https://pybullet.org/Bullet/BulletFull/classbtVehicleTuning.html)
-* [Camera](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cam.cpp#L58-L61) (qglviewer::Camera, the base class [Cam](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cam.cpp#L84-L128) extends)
+* [Camera](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cam.cpp#L87-L90) (qglviewer::Camera, the base class [Cam](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/cam.cpp#L84-L128) extends)
 
 ## class details
 
@@ -136,7 +136,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * add(Object*)
     * add(table) - adds every Object in a Lua array table in one call, e.g. `v:add({sphere1, sphere2, cube1})`
     * remove(Object*) -> Object*
-    * setTau(btScalar) - overall constraint solver Tau (see [Stepping the World](http://bulletphysics.org/mediawiki-1.5.8/index.php/Stepping_the_World))
+    * setTau(btScalar) - overall constraint solver Tau (see [Stepping the World](https://web.archive.org/web/20180103005719/http://bulletphysics.org/mediawiki-1.5.8/index.php/Stepping_the_World) -- bulletphysics.org itself now just redirects to a parked page, so this links to the last live archived copy)
     * setErp(btScalar)
     * setErp2(btScalar)
     * setCfm(btScalar)
@@ -181,7 +181,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
       * cam Cam*
       * gravity btVector3
       * animationPeriod - the GUI's animation timer interval, in ms
-      * showConstraints bool - toggles the [constraint debug-draw overlay](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L2099-L2265) (orange axes/points/frames on every added btTypedConstraint)
+      * showConstraints bool - toggles the [constraint debug-draw overlay](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L2805-L2994) (orange axes/points/frames on every added btTypedConstraint)
       * snMode int - SpaceNavigator 3D-mouse navigation mode
       * snLockHorizon bool
       * snAutoFlySpeed bool
