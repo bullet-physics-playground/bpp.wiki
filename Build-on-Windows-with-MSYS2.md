@@ -4,6 +4,10 @@
 
 Install MSYS2 from https://www.msys2.org/. For background on setting up a MinGW toolchain, see https://gist.github.com/Bluexin/1c58d9b6d707f755b66a94314e3dfd32.
 
+MSYS2's MinGW-w64 packages give bpp a native Windows build (no POSIX
+compatibility layer, unlike Cygwin), with `pacman` handling every dependency
+except luabind and libQGLViewer, which are built from source below.
+
 Next, run:
 ```bash
 pacman -Syu
@@ -12,7 +16,9 @@ pacman -S --needed mingw-w64-x86_64-github-cli git base-devel mingw-w64-x86_64-t
 
 Run "MSYS2 MinGW 64-bit" from the Start menu.
 
-Clone and build the luabind fork:
+Clone and build the luabind fork -- the C++/Lua binding layer every bpp
+script runs through; no MSYS2 package exists for it, so it's always built
+from source:
 ```bash
 cd
 git clone https://github.com/bullet-physics-playground/luabind --depth=1
@@ -21,7 +27,8 @@ cmake -DCMAKE_POLICY_VERSION_MINIMUM="3.5" ..
 ninja
 ```
 
-Clone and build libQGLViewer:
+Clone and build libQGLViewer, the Qt-based 3D viewer widget bpp's GUI is
+built on (also not packaged for MSYS2):
 ```bash
 cd
 git clone https://github.com/GillesDebunne/libQGLViewer --depth=1
@@ -50,12 +57,17 @@ cp /mingw64/bin/libassimp-6.dll release/
 cp ../libQGLViewer/QGLViewer/QGLViewer3.dll release/
 ```
 
+`windeployqt` only bundles Qt's own DLLs; everything bpp links against
+outside Qt (Bullet, assimp, Lua, SDL2, libQGLViewer, ...) has to be copied
+in by hand, which is what the `cp` lines above do.
+
 Then run bpp:
 ```bash
 release/bpp.exe
 ```
 
-Build the bpp installer (optional):
+Build the bpp installer (optional), using the NSIS script `bpp.nsi` already
+in the repo to package the `release/` folder into a single `.exe` installer:
 ```bash
 makensis.exe bpp.nsi
 ```

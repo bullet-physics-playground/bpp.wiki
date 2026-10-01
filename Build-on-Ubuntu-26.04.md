@@ -12,10 +12,19 @@ sudo apt -y install libbullet-dev libassimp-dev liblua5.1-dev libluabind-dev  \
                     libsdl2-dev libsdl2-mixer-dev git g++ help2man openscad povray
 ```
 
+`libluabind-dev` is the C++/Lua binding layer every bpp script runs through,
+`libqglviewer-dev-qt5` is the Qt-based 3D viewer widget the GUI is built on
+(Ubuntu splits its headers into the separate `libqglviewer-headers` package),
+and `libsdl2-mixer-dev` provides the sound playback (ticks, bells, ...) some
+demos use.
+
 For development, Qt Creator is recommended:
 ```bash
 sudo apt -y install qtcreator
 ```
+
+`bpp.pro` is a qmake project, so Qt Creator can open, build, run and debug it
+directly with no extra configuration.
 
 Build and run BPP within Qt Creator:
 ```bash
@@ -35,6 +44,10 @@ make -j $(nproc) release
 debug/bpp     # run the debug build
 release/bpp   # run the release build
 ```
+
+`CONFIG+=debug_and_release` builds both configurations side by side instead
+of one replacing the other, so a debug build (for `gdb`) stays available
+alongside the optimized release build.
 
 Alternatively, build and install a `.deb` package: see [Build a Debian/Ubuntu package](Build-a-Debian---Ubuntu-package).
 

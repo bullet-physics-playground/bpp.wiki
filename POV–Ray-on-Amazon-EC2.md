@@ -1,3 +1,9 @@
+Rendering hundreds of POV-Ray frames is CPU-bound and embarrassingly
+parallel across frames, so it benefits directly from a short-lived,
+many-core cloud instance rather than tying up your own machine for hours.
+This walks through renting one on Amazon EC2, rendering an animation
+exported from bpp, and tearing the instance back down afterward.
+
 #### Initial setup
 
 To create a dedicated EC2 instance for POV-Ray 3.7 with Ubuntu 14.04 LTS:
@@ -18,7 +24,7 @@ To create a dedicated EC2 instance for POV-Ray 3.7 with Ubuntu 14.04 LTS:
 
 ![EC2 filter by](pics/ec2-compute.png)
 
-* Select "Type: c4.8xlarge" and click "Next: Configure Instance Details":
+* Select "Type: c4.8xlarge" (36 vCPUs -- compute-optimized instances are chosen here since POV-Ray rendering is pure CPU work with no need for extra memory or a GPU) and click "Next: Configure Instance Details":
 
 ![EC2 c4.8xlarge](pics/ec2-c4.8xlarge.png)
 
@@ -73,7 +79,7 @@ $ cd ~/bpp/exports/00-hello
 $ make ec2-up
 ```
 
-* Log in to the EC2 instance and start the rendering process in a screen session:
+* Log in to the EC2 instance and start the rendering process inside a `screen` session, so the render keeps running on the instance even if your SSH connection drops or you close your laptop:
 
 ```bash
 $ ssh ec2

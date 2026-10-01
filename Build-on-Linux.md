@@ -3,7 +3,11 @@
 > `sudo apt install ./bpp_*.deb` directly if you don't need to build from
 > source.
 
-Pick the build instructions for your distribution:
+Pick the build instructions for your distribution. Each page installs the
+same dependencies via that distribution's own package manager and builds bpp
+with `qmake`/`make`; the "recommended" releases are what bpp is actively
+tested against, while the "deprecated" ones are kept only for users still on
+an older release.
 
 ## Debian
 
