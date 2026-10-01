@@ -4,6 +4,7 @@ Install the build dependencies:
 ```bash
 sudo apt -y install libbullet-dev libassimp-dev liblua5.1-dev libluabind-dev \
                     libglew-dev qtbase5-dev git g++ make libsdl2-dev \
+                    libsdl2-mixer-dev \
                     libqglviewer-dev-qt5 help2man openscad povray
 ```
 

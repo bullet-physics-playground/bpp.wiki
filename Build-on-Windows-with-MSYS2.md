@@ -3,7 +3,7 @@ Install MSYS2 from https://www.msys2.org/. For background on setting up a MinGW 
 Next, run:
 ```bash
 pacman -Syu
-pacman -S --needed mingw-w64-x86_64-github-cli git base-devel mingw-w64-x86_64-toolchain mingw-w64-x86_64-qt-creator mingw-w64-x86_64-qt5 mingw-w64-x86_64-assimp mingw-w64-x86_64-glew mingw-w64-x86_64-SDL2 mingw-w64-x86_64-boost mingw-w64-x86_64-lua51 unzip mingw-w64-x86_64-cmake mingw-w64-x86_64-ninja mingw-w64-x86_64-bullet mingw-w64-x86_64-angleproject mingw-w64-x86_64-freeglut pacman -S mingw-w64-x86_64-nsis
+pacman -S --needed mingw-w64-x86_64-github-cli git base-devel mingw-w64-x86_64-toolchain mingw-w64-x86_64-qt-creator mingw-w64-x86_64-qt5 mingw-w64-x86_64-assimp mingw-w64-x86_64-glew mingw-w64-x86_64-SDL2 mingw-w64-x86_64-SDL2_mixer mingw-w64-x86_64-boost mingw-w64-x86_64-lua51 unzip mingw-w64-x86_64-cmake mingw-w64-x86_64-ninja mingw-w64-x86_64-bullet mingw-w64-x86_64-angleproject mingw-w64-x86_64-freeglut mingw-w64-x86_64-nsis
 ```
 
 Run "MSYS2 MinGW 64-bit" from the Start menu.
@@ -36,6 +36,7 @@ qmake-qt5
 make
 windeployqt-qt5.exe --release --compiler-runtime --angle release/bpp.exe
 cp /mingw64/bin/SDL2.dll release/
+cp /mingw64/bin/SDL2_mixer.dll release/
 cp /mingw64/bin/lua51.dll release/
 cp /mingw64/bin/libLinearMath.dll release/
 cp /mingw64/bin/libBullet* release/
