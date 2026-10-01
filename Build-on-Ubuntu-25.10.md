@@ -75,3 +75,6 @@ make -j $(nproc) release
 See [`povray-linux/README.md`](https://github.com/bullet-physics-playground/bpp/blob/master/povray-linux/README.md)
 in the bpp repo for build gotchas (qmake source-file collisions, required
 AVX/FMA compiler flags) if something goes wrong.
+
+---
+*[Bullet Physics Playground](https://github.com/bullet-physics-playground/bpp) | [Documentation Wiki](https://github.com/bullet-physics-playground/bpp/wiki)*

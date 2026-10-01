@@ -85,3 +85,6 @@ Run bpp:
 ```bash
 open release/bpp.app
 ```
+
+---
+*[Bullet Physics Playground](https://github.com/bullet-physics-playground/bpp) | [Documentation Wiki](https://github.com/bullet-physics-playground/bpp/wiki)*

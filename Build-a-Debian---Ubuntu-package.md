@@ -18,3 +18,6 @@ sudo apt -f install
 ```
 
 Then run BPP from the Ubuntu program launcher (Windows key + search, type “bpp”).
+
+---
+*[Bullet Physics Playground](https://github.com/bullet-physics-playground/bpp) | [Documentation Wiki](https://github.com/bullet-physics-playground/bpp/wiki)*

@@ -113,3 +113,6 @@ $ make youtube-up-loop
 Please post your results at:
 * https://www.reddit.com/r/povray
 * http://news.povray.org/povray.animations
+
+---
+*[Bullet Physics Playground](https://github.com/bullet-physics-playground/bpp) | [Documentation Wiki](https://github.com/bullet-physics-playground/bpp/wiki)*

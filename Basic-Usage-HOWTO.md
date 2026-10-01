@@ -119,3 +119,6 @@ convert -delay 1 -limit memory 1GiB -loop 0 -layers optimize *.png 01-hello-cmdl
 * For more demos, see [demo/](https://github.com/bullet-physics-playground/bpp/tree/master/demo).
 * Read the [LUA-Bindings-Reference](LUA-Bindings-Reference) for all Lua classes, properties and functions available inside bpp.
 * If you are new to the scripting language, [Learn Lua in 15 minutes](http://tylerneylon.com/a/learn-lua/).
+
+---
+*[Bullet Physics Playground](https://github.com/bullet-physics-playground/bpp) | [Documentation Wiki](https://github.com/bullet-physics-playground/bpp/wiki)*

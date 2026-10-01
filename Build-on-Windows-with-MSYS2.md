@@ -93,3 +93,5 @@ cd ..
 qmake-qt5 "USE_VFE=1"
 mingw32-make
 ```
+---
+*[Bullet Physics Playground](https://github.com/bullet-physics-playground/bpp) | [Documentation Wiki](https://github.com/bullet-physics-playground/bpp/wiki)*

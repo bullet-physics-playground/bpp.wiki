@@ -19,3 +19,6 @@ A cross-platform physics simulation software for prototyping and experimenting w
 - [Build on Ubuntu 24.04](Build-on-Ubuntu-24.04)
 - [Build on Ubuntu 25.10](Build-on-Ubuntu-25.10)
 - [Build on Ubuntu 26.04](Build-on-Ubuntu-26.04)
+
+---
+*[Bullet Physics Playground](https://github.com/bullet-physics-playground/bpp) | [Documentation Wiki](https://github.com/bullet-physics-playground/bpp/wiki)*

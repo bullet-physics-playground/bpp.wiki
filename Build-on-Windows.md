@@ -9,3 +9,5 @@ See [Build on Windows with MSYS2](Build-on-Windows-with-MSYS2).
 For Windows 10/11, see [Install WSL](https://learn.microsoft.com/en-us/windows/wsl/install) and [Ubuntu on WSL](https://ubuntu.com/desktop/wsl).
 
 Install Ubuntu 24.04 and follow the build instructions at [Build on Ubuntu 24.04](Build-on-Ubuntu-24.04).
+---
+*[Bullet Physics Playground](https://github.com/bullet-physics-playground/bpp) | [Documentation Wiki](https://github.com/bullet-physics-playground/bpp/wiki)*

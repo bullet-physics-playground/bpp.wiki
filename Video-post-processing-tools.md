@@ -11,3 +11,5 @@ $ convert -average bricks-24{0,1,2}.png bricks-motion.png
 ### Movies
 
 See the [slowmoVideo](https://github.com/slowmoVideo) project.
+---
+*[Bullet Physics Playground](https://github.com/bullet-physics-playground/bpp) | [Documentation Wiki](https://github.com/bullet-physics-playground/bpp/wiki)*
