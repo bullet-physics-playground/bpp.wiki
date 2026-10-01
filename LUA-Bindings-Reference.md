@@ -127,6 +127,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
 ### BPP classes
 
 * **Viewer**
+  * the 3D view: it owns the Bullet world, the Lua state and the scene; scripts reach it as the global `v`
   * constructors:
       * Viewer()
   * methods:
@@ -204,6 +205,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
   * operators: tostring
 
 * **Object**
+  * the base class for everything placed in a bpp scene: its physics body, its appearance, and how it is exported to POV-Ray. Every shape below (Sphere, Cube, Cylinder, Plane, Triangle, Cone, Mesh/OpenSCAD, SoftBody, Terrain) inherits all of these constructors, methods, properties and operators in addition to its own
   * constructors:
       * Object()
       * Object(QObject*)
@@ -244,6 +246,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
   * operators: tostring
 
 * **Sphere** (inherits Object)
+  * a sphere, centred on its own origin; backed by a Bullet btSphereShape and exported as a POV-Ray `sphere`
   * constructors:
       * Sphere()
       * Sphere(btScalar radius)
@@ -253,6 +256,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
   * operators: tostring
 
 * **Cube** (inherits Object)
+  * a rectangular box, centred on its own origin; backed by a Bullet btBoxShape, drawn as a solid cube scaled to its dimensions and exported as a POV-Ray `box`
   * constructors:
       * Cube()
       * Cube(btScalar w, btScalar h, btScalar d, btScalar mass)
@@ -261,6 +265,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
   * operators: tostring
 
 * **Cylinder** (inherits Object)
+  * a cylinder, centred on its own origin; backed by a Bullet btCylinderShape and exported as a POV-Ray `cylinder`
   * constructors:
       * Cylinder()
       * Cylinder(btVector3 dimensions)
@@ -271,6 +276,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
   * operators: tostring
 
 * **Plane** (inherits Object)
+  * an infinite plane, usually the ground; backed by a Bullet btStaticPlaneShape, given as a normal vector and a distance from the origin along it
   * constructors:
       * Plane()
       * Plane(btScalar nx)
@@ -279,9 +285,11 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
       * Plane(btScalar nx, btScalar ny, btScalar nz, btScalar nConst)
       * Plane(btScalar nx, btScalar ny, btScalar nz, btScalar nConst, btScalar size)
       * Plane(btVector3 normal, btScalar nConst, btScalar size)
+  * `size` only affects how large a square the interactive view draws (the collision shape is truly infinite either way)
   * operators: tostring
 
 * **Triangle** (inherits Object)
+  * one triangle, given by its three corners; exported as a POV-Ray `triangle`. Useful for building a surface out of individual faces, or as a thin static collider
   * constructors:
       * Triangle()
       * Triangle(btVector3 p0, btVector3 p1, btVector3 p2)
@@ -289,6 +297,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
   * operators: tostring
 
 * **Cone** (inherits Object)
+  * a cone standing on the y axis, apex upwards; backed by a Bullet btConeShape and exported as a POV-Ray `cone`
   * constructors:
       * Cone()
       * Cone(btScalar radius)
@@ -300,18 +309,21 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
   * operators: tostring
 
 * **Mesh** (inherits Object)
+  * a triangle mesh loaded from a model file via assimp, so anything assimp supports can be dropped into a scene; collided against with a Bullet btGImpactMeshShape, which unlike Terrain's BVH shape also works for a mesh that moves. Geometry is shared: several Mesh objects loading the same file reuse one cached, reference-counted copy rather than each parsing and building their own
   * constructors:
       * Mesh()
       * Mesh(string filename)
       * Mesh(string filename, bool centerOfMass)
       * Mesh(string filename, btScalar mass)
       * Mesh(string filename, btScalar mass, bool centerOfMass)
+  * `centerOfMass`, when true, recenters the loaded geometry on its own centre of mass rather than the model file's origin, so it spins/balances the way a real object of that shape would
   * properties:
       * shape btGImpactMeshShape*
       * mesh btTriangleMesh*
   * operators: tostring
 
 * **OpenSCAD** (inherits Mesh)
+  * a Mesh whose geometry is produced by running [OpenSCAD](http://www.openscad.org/) on an SDL script at script-load time, then loading the resulting STL -- lets a script describe a shape parametrically (loops, booleans, `linear_extrude`, ...) instead of hand-building a mesh file
   * constructors:
       * OpenSCAD(string sdl, btScalar mass, bool centerOfMass)
   * operators: tostring
@@ -363,7 +375,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
   * operators: tostring (no equality operator registered)
 
 * **Terrain** (inherits Object)
-  * a static `btBvhTriangleMeshShape`, built up triangle by triangle then baked with `build()`
+  * a static `btBvhTriangleMeshShape`, built up triangle by triangle then baked with `build()` -- a fast, immovable mesh for a ground/floor (compare Mesh, which supports a mesh that moves but costs more)
   * constructors:
       * Terrain()
   * methods:
@@ -377,10 +389,12 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
   * operators: tostring
 
 * **Camera**
+  * the qglviewer base camera class; Cam below extends it with bpp's own scripting and POV-Ray export properties. Scripts interact with the camera through `v.cam` (a Cam), not Camera directly
   * constructors:
       * Camera()
 
 * **Cam** (inherits Camera)
+  * the viewer's camera: position, look-at point, up vector, field of view, focal blur, and its own POV-Ray export overrides. `v.cam` is one of these
   * constructors:
       * Cam()
       * Cam(QObject*)
@@ -401,6 +415,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
   * operators: tostring
 
 * **Palette**
+  * a list of colours read from a file, handed out at random via getRandomColor() -- lets a script colour a crowd of objects from a chosen scheme rather than at random across the whole colour space. The file is read line by line; any line containing exactly three integers is taken as one RGB colour, which accepts GIMP `.gpl` palette files as well as plain lists. The generator is seeded with a fixed value, so the same palette produces the same sequence on every run unless setSeed() says otherwise
   * constructors:
       * Palette(string filename)
   * methods:
@@ -409,6 +424,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
   * operators: tostring
 
 * **QColor**
+  * Qt's own RGB colour type, used for `Object.color`/`Palette:getRandomColor()`. The 4-argument constructor accepts an alpha channel, but only `r`/`g`/`b` are exposed as Lua properties
   * constructors:
       * QColor()
       * QColor(string)
@@ -421,6 +437,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
   * operators: tostring
 
 * **JoystickInfo**
+  * the state of every control on a joystick at one instant, passed to a `v:onJoystick(function)` callback
   * constructors:
       * JoystickInfo()
   * properties:
@@ -456,6 +473,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
 ### Bullet Physics classes
 
 * **btVector3**
+  * a 3-component vector: a position, direction, velocity or force, in btScalar (float or double, depending how Bullet was built) components
   * constructors:
       * btVector3()
       * btVector3(btScalar x, btScalar y, btScalar z)
@@ -493,6 +511,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
   * operators: +, -, *, /, ==, tostring
 
 * **btVector4** (inherits btVector3)
+  * a btVector3 plus a 4th `w` component, used wherever Bullet needs one more value, e.g. plane equations and colours
   * constructors:
       * btVector4()
       * btVector4(btScalar x, btScalar y, btScalar z, btScalar w)
@@ -505,6 +524,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * setValue
 
 * **btAABB**
+  * an axis-aligned bounding box
   * constructors:
       * btAABB()
       * btAABB(btVector3, btVector3, btVector3)
@@ -516,6 +536,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * merge
 
 * **btMatrix3x3**
+  * a 3x3 rotation/scale matrix; btTransform's getBasis()/setBasis() read and write one of these
   * constructors:
       * btMatrix3x3()
       * btMatrix3x3(btScalar xx, btScalar xy, btScalar xz, btScalar yx, btScalar yy, btScalar yz, btScalar zx, btScalar zy, btScalar zz)
@@ -537,6 +558,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
   * operators: tostring, ==
 
 * **btQuaternion**
+  * a rotation, as used by btTransform and every constructor/property below that takes an orientation
   * constructors:
       * btQuaternion()
       * btQuaternion(btScalar x, btScalar y, btScalar z)
@@ -580,6 +602,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
   * operators: +, -, *, /, unary -, ==, tostring
 
 * **btTransform**
+  * a rigid transform: a btQuaternion rotation plus a btVector3 origin. `obj.trans` reads and writes one of these directly
   * constructors:
       * btTransform()
       * btTransform(btQuaternion, btVector3)
@@ -599,6 +622,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * setRotation
 
 * **btCollisionShape**
+  * the base class every collision shape below inherits from
   * properties:
       * userPointer nil
   * methods:
@@ -624,6 +648,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * serializeSingleShape
 
 * **btConvexShape** (inherits btCollisionShape)
+  * base class for convex shapes -- shapes with no dents, defined by a support-mapping function rather than explicit faces
   * methods:
     * localGetSupportVertexWithoutMarginNonVirtual
     * localGetSupportVertexNonVirtual
@@ -632,6 +657,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * getAabb
 
 * **btConvexInternalShape** (inherits btConvexShape)
+  * a btConvexShape with its own local scaling and implicit collision margin; base class for most of the primitive shapes below (box, sphere, capsule, cone, cylinder, ...)
   * methods:
     * getImplicitShapeDimensions
     * setImplicitShapeDimensions
@@ -641,18 +667,22 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * getMarginNV
 
 * **btConvexInternalAabbCachingShape** (inherits btConvexInternalShape)
+  * a btConvexInternalShape that caches its own local-space bounding box instead of recomputing it on every query
   * methods:
     * recalcLocalAabb
 
 * **btPolyhedralConvexShape** (inherits btConvexInternalShape)
+  * a convex shape defined by flat faces and vertices, as opposed to a smooth support-mapping surface
   * (no additional methods registered)
 
 * **btPolyhedralConvexAabbCachingShape** (inherits btPolyhedralConvexShape)
+  * a btPolyhedralConvexShape with a cached local bounding box
   * methods:
     * getNonvirtualAabb
     * recalcLocalAabb
 
 * **btBoxShape** (inherits btPolyhedralConvexShape)
+  * an axis-aligned box, defined by its half-extents from the origin. Backs bpp's own Cube
   * constructors:
       * btBoxShape(btVector3 halfExtents)
   * methods:
@@ -668,6 +698,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * getLocalScaling
 
 * **btConcaveShape** (inherits btCollisionShape)
+  * base class for shapes that are not required to be convex: meshes, planes, and anything using processAllTriangles() for collision
   * properties:
       * margin btScalar
   * methods:
@@ -676,6 +707,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * processAllTriangles
 
 * **btEmptyShape** (inherits btConcaveShape)
+  * a shape with no geometry at all -- collides with nothing. Rarely needed directly from Lua; `obj.collides = false` is the usual way to make an object collision-free
   * properties:
       * margin btScalar
   * methods:
@@ -684,6 +716,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * processAllTriangles
 
 * **btStaticPlaneShape** (inherits btConcaveShape)
+  * an infinite flat plane, defined by a normal and a distance from the origin along it. Backs bpp's own Plane
   * constructors:
       * btStaticPlaneShape(btVector3 planeNormal, btScalar planeConstant)
   * methods:
@@ -694,6 +727,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
       * planeConstant btScalar (read-only)
 
 * **btTriangleMeshShape** (inherits btConcaveShape)
+  * base class for shapes backed by a triangle mesh (a btStridingMeshInterface)
   * methods:
     * getMeshInterface
     * getLocalAabbMin
@@ -703,6 +737,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
       * meshInterface btStridingMeshInterface*
 
 * **btBvhTriangleMeshShape** (inherits btTriangleMeshShape)
+  * a static triangle-mesh shape accelerated with a bounding-volume hierarchy (BVH) for fast collision queries -- fast, but the mesh cannot move or deform once built. Backs bpp's own Terrain. For a mesh that does move, see btGImpactMeshShape below
   * constructors:
       * btBvhTriangleMeshShape(btStridingMeshInterface*, bool useQuantizedAabbCompression, bool buildBvh)
   * methods:
@@ -713,6 +748,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * partialRefitTree
 
 * **btGImpactShapeInterface** (inherits btConcaveShape)
+  * base class for GImpact shapes -- concave triangle-mesh shapes that, unlike btBvhTriangleMeshShape, can move and collide against other concave shapes
   * methods:
     * updateBound
     * getAABB
@@ -726,6 +762,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
       * hasBoxSet (read-only)
 
 * **btGImpactMeshShape** (inherits btGImpactShapeInterface)
+  * a concave triangle-mesh collision shape that can move, rotate and collide with other concave meshes -- a tradeoff btBvhTriangleMeshShape doesn't make. Backs bpp's own Mesh/OpenSCAD
   * constructors:
       * btGImpactMeshShape(btStridingMeshInterface*)
   * properties:
@@ -738,6 +775,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * updateBound
 
 * **btSphereShape** (inherits btConvexInternalShape)
+  * a sphere, defined by its radius. Backs bpp's own Sphere
   * constructors:
       * btSphereShape(btScalar radius)
   * properties:
@@ -748,6 +786,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * setUnscaledRadius
 
 * **btCapsuleShape** (inherits btConvexInternalShape)
+  * a capsule (a cylinder with hemispherical caps) along the Y axis, defined by radius and height
   * constructors:
       * btCapsuleShape(btScalar radius, btScalar height)
   * properties:
@@ -760,14 +799,17 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * getHalfHeight
 
 * **btCapsuleShapeX** (inherits btCapsuleShape)
+  * as btCapsuleShape, along the X axis instead
   * constructors:
       * btCapsuleShapeX(btScalar radius, btScalar height)
 
 * **btCapsuleShapeZ** (inherits btCapsuleShape)
+  * as btCapsuleShape, along the Z axis instead
   * constructors:
       * btCapsuleShapeZ(btScalar radius, btScalar height)
 
 * **btConeShape** (inherits btConvexInternalShape)
+  * a cone along the Y axis, apex up, defined by radius and height. Backs bpp's own Cone
   * constructors:
       * btConeShape(btScalar radius, btScalar height)
   * properties:
@@ -792,28 +834,34 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * localGetSupportingVertex
 
 * **btConeShapeX** (inherits btConeShape)
+  * as btConeShape, along the X axis instead
   * constructors:
       * btConeShapeX(btScalar radius, btScalar height)
 
 * **btConeShapeZ** (inherits btConeShape)
+  * as btConeShape, along the Z axis instead
   * constructors:
       * btConeShapeZ(btScalar radius, btScalar height)
 
 * **btCylinderShape** (inherits btConvexInternalShape)
+  * a cylinder along the Y axis, defined by half-extents
   * methods:
     * getHalfExtentsWithMargin
     * getHalfExtentsWithoutMargin
     * getAabb
 
 * **btCylinderShapeX** (inherits btCylinderShape)
+  * as btCylinderShape, along the X axis instead
   * constructors:
       * btCylinderShapeX(btVector3 halfExtents)
 
 * **btCylinderShapeZ** (inherits btCylinderShape)
+  * as btCylinderShape, along the Z axis instead -- this is the variant bpp's own Cylinder is actually built from
   * constructors:
       * btCylinderShapeZ(btVector3 halfExtents)
 
 * **btMultiSphereShape** (inherits btConvexInternalAabbCachingShape)
+  * a convex hull wrapped around several spheres -- a cheap, rounded approximation (e.g. a capsule-like character or wheel shape) built from simple spheres instead of an exact convex hull
   * constructors:
       * btMultiSphereShape(btVector3* positions, btScalar* radii, int numSpheres)
   * methods:
@@ -822,6 +870,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * getSphereRadius
 
 * **btCompoundShape** (inherits btCollisionShape)
+  * several child shapes, each at its own local transform, combined into one rigid body -- e.g. a body made of more than one primitive
   * constructors:
       * btCompoundShape(bool enableDynamicAabbTree)
   * methods:
@@ -839,6 +888,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * getUpdateRevision
 
 * **btConvexHullShape** (inherits btPolyhedralConvexAabbCachingShape)
+  * the convex hull of a cloud of points
   * constructors:
       * btConvexHullShape()
       * btConvexHullShape(btScalar* points, int numPoints, int stride)
@@ -850,6 +900,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * getNumPoints
 
 * **btBU_Simplex1to4** (inherits btPolyhedralConvexAabbCachingShape)
+  * a shape of 1 to 4 points -- a point, line segment, triangle, or tetrahedron, depending how many vertices are added
   * constructors:
       * btBU_Simplex1to4()
       * btBU_Simplex1to4(btVector3)
@@ -861,12 +912,14 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * addVertex
 
 * **btTetrahedronShapeEx** (inherits btBU_Simplex1to4)
+  * a tetrahedron (4 vertices), used internally by concave-mesh collision algorithms
   * constructors:
       * btTetrahedronShapeEx()
   * methods:
     * setVertices
 
 * **btTriangleShape** (inherits btPolyhedralConvexShape)
+  * a single collision triangle, given by its three vertices
   * constructors:
       * btTriangleShape(btVector3, btVector3, btVector3)
   * methods:
@@ -874,6 +927,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * calcNormal
 
 * **btTriangleShapeEx** (inherits btTriangleShape)
+  * a btTriangleShape with extra geometric queries (plane building, conservative overlap tests) used internally by mesh collision algorithms
   * constructors:
       * btTriangleShapeEx()
       * btTriangleShapeEx(btVector3, btVector3, btVector3)
@@ -884,6 +938,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * overlap_test_conservative
 
 * **btUniformScalingShape** (inherits btConvexShape)
+  * wraps another convex shape with a uniform scale factor, without needing to rebuild the wrapped shape itself
   * constructors:
       * btUniformScalingShape(btConvexShape*, btScalar)
   * methods:
@@ -892,6 +947,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * getAabb
 
 * **btStridingMeshInterface**
+  * abstract access to a mesh's vertex/index data, independent of how it is actually stored -- what the triangle-mesh shapes above read their geometry through
   * properties:
       * scaling btVector3
   * methods:
@@ -900,11 +956,13 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * setScaling
 
 * **btTriangleIndexVertexArray** (inherits btStridingMeshInterface)
+  * a btStridingMeshInterface over externally-owned vertex/index arrays
   * methods:
     * getIndexedMeshArray
     * addIndexedMesh
 
 * **btTriangleMesh** (inherits btTriangleIndexVertexArray)
+  * a concrete, owned triangle mesh (vertices and indices) built up with addTriangle()/addIndex() -- what Terrain and Mesh assemble their geometry into before handing it to a mesh shape
   * constructors:
       * btTriangleMesh(bool use32bitIndices, bool use4componentVertices)
       * btTriangleMesh(bool use32bitIndices)
@@ -924,6 +982,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
       * use4componentVertices bool (read-only)
 
 * **btConvexTriangleMeshShape** (inherits btPolyhedralConvexAabbCachingShape)
+  * the convex hull of a triangle mesh's vertices
   * constructors:
       * btConvexTriangleMeshShape(btStridingMeshInterface*, bool)
   * methods:
@@ -931,6 +990,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * calculatePrincipalAxisTransform
 
 * **btCollisionObject**
+  * base class for anything placed in the world purely for collision detection; btRigidBody below is the one bpp actually uses
   * constructors:
       * btCollisionObject()
   * methods:
@@ -981,16 +1041,19 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * checkCollideWith
 
 * **btDefaultMotionState** (inherits btMotionState)
+  * a simple btMotionState that just stores a transform -- what every bpp Object's rigid body actually uses
   * constructors:
       * btDefaultMotionState(btTransform startTrans, btTransform centerOfMassOffset)
       * btDefaultMotionState(btTransform startTrans)
 
 * **btMotionState**
+  * the interface Bullet uses to read and write a body's world transform each step; bpp's own Object uses btDefaultMotionState above rather than a custom one
   * methods:
     * getWorldTransform(btTransform&amp;)
     * setWorldTransform(btTransform&amp;)
 
 * **btRigidBody** (inherits btCollisionObject)
+  * a simulated body: dynamic if its mass is nonzero, static/immovable if mass is 0. Every Object (Sphere, Cube, ...) owns one of these; `obj.body` reads it directly
   * constructors:
       * btRigidBody(btRigidBodyConstructionInfo)
       * btRigidBody(btScalar mass, btMotionState*, btCollisionShape*, btVector3 inertia)
@@ -1059,19 +1122,23 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * getFlags
 
 * **btRigidBodyConstructionInfo**
+  * the bundle of parameters (mass, motion state, shape, inertia) a btRigidBody is built from
   * constructors:
       * btRigidBodyConstructionInfo(btScalar mass, btMotionState*, btCollisionShape*, btVector3 inertia)
 
 * **btTypedConstraint**
+  * base class every two-body joint below inherits from; what `v:addConstraint()`/`v:removeConstraint()` take
   * (no methods or properties registered)
 
 * **btPoint2PointConstraint** (inherits btTypedConstraint)
+  * a ball-and-socket joint: pins one point on each body together, leaving every rotation free
   * constructors:
       * btPoint2PointConstraint(btRigidBody&amp;, btRigidBody&amp;, btVector3, btVector3)
   * methods:
     * setParam
 
 * **btHingeConstraint** (inherits btTypedConstraint)
+  * a hinge (revolute) joint: one rotational degree of freedom around a shared axis, optionally limited and/or motorized
   * constructors:
       * btHingeConstraint(btRigidBody&amp;, btRigidBody&amp;, btVector3, btVector3, btVector3, btVector3)
       * btHingeConstraint(btRigidBody&amp;, btRigidBody&amp;, btTransform, btTransform)
@@ -1084,6 +1151,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * getHingeAngle(btTransform, btTransform)
 
 * **btHingeAccumulatedAngleConstraint** (inherits btHingeConstraint)
+  * a btHingeConstraint that also tracks the hinge's total accumulated rotation past +/-180 degrees -- useful for counting full turns
   * constructors:
       * btHingeAccumulatedAngleConstraint(btRigidBody&amp;, btRigidBody&amp;, btVector3, btVector3, btVector3, btVector3, bool)
       * btHingeAccumulatedAngleConstraint(btRigidBody&amp;, btRigidBody&amp;, btTransform, btTransform, bool)
@@ -1108,6 +1176,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * getBFrame
 
 * **btSliderConstraint** (inherits btTypedConstraint)
+  * a slider (prismatic) joint: one linear degree of freedom along a shared axis, plus optional limited rotation around it -- a piston or drawer slide
   * constructors:
       * btSliderConstraint(btRigidBody&amp;, btRigidBody&amp;, btTransform, btTransform, bool)
   * methods:
@@ -1136,6 +1205,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * setParam
 
 * **btGeneric6DofConstraint** (inherits btTypedConstraint)
+  * a fully configurable 6-degree-of-freedom joint, with independent linear and angular limits per axis
   * constructors:
       * btGeneric6DofConstraint(btRigidBody&amp;, btRigidBody&amp;, btTransform, btTransform, bool)
   * methods:
@@ -1146,6 +1216,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * setParam
 
 * **btGeneric6DofSpringConstraint** (inherits btTypedConstraint)
+  * a btGeneric6DofConstraint with an optional spring on each of its 6 axes
   * constructors:
       * btGeneric6DofSpringConstraint(btRigidBody&amp;, btRigidBody&amp;, btTransform, btTransform, bool)
   * methods:
@@ -1158,6 +1229,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * setEquilibriumPoint(int, btScalar)
 
 * **btUniversalConstraint** (inherits btTypedConstraint)
+  * a universal (Cardan/Hooke) joint: two perpendicular rotational degrees of freedom, like a drive shaft's U-joint
   * constructors:
       * btUniversalConstraint(btRigidBody&amp;, btRigidBody&amp;, btVector3, btVector3, btVector3)
   * methods:
@@ -1166,6 +1238,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * setLowerLimit
 
 * **btGearConstraint** (inherits btTypedConstraint)
+  * couples two bodies' angular velocities around their own axes at a fixed ratio, like a pair of meshed gears -- it constrains relative spin rate, not position
   * constructors:
       * btGearConstraint(btRigidBody&amp;, btRigidBody&amp;, btVector3 axisA, btVector3 axisB, btScalar ratio)
   * methods:
@@ -1221,12 +1294,15 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * setLowerLimit(btScalar)
 
 * **btVehicleRaycaster**
+  * the interface a btRaycastVehicle below uses to probe the ground under each wheel
   * (no methods or properties registered)
 
 * **btDefaultVehicleRaycaster** (inherits btVehicleRaycaster)
+  * the standard btVehicleRaycaster, raycasting directly against the dynamics world. `v:createVehicleRaycaster()` returns one of these
   * (no methods or properties registered)
 
 * **btVehicleTuning**
+  * suspension stiffness/damping/compression and friction parameters shared by every wheel on a btRaycastVehicle
   * constructors:
       * btVehicleTuning()
   * properties:
@@ -1238,9 +1314,11 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
       * maxSuspensionForce btScalar
 
 * **btWheelInfo**
+  * one wheel's own suspension and ground-contact state, as tracked by a btRaycastVehicle
   * (no methods or properties registered)
 
 * **btRaycastVehicle**
+  * a vehicle whose wheels are simulated with raycasts against the ground rather than real rigid bodies, built on one chassis btRigidBody
   * constructors:
       * btRaycastVehicle(btVehicleTuning, btRigidBody*, btVehicleRaycaster*)
   * methods:
