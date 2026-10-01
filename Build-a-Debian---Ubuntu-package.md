@@ -1,3 +1,8 @@
+> **Prebuilt packages:** every [tagged release](https://github.com/bullet-physics-playground/bpp/releases)
+> already includes a `.deb` for Ubuntu (noble, resolute) and Debian (bookworm,
+> trixie), amd64 and arm64 -- download and `sudo apt install ./bpp_*.deb`
+> directly if you just want to install bpp.
+
 Build and install a Debian/Ubuntu package:
 
 ```bash

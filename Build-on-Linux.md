@@ -1,3 +1,8 @@
+> **Prebuilt packages:** every [tagged release](https://github.com/bullet-physics-playground/bpp/releases)
+> includes a `.deb` for each distribution/architecture below -- download and
+> `sudo apt install ./bpp_*.deb` directly if you don't need to build from
+> source.
+
 Pick the build instructions for your distribution:
 
 ## Debian
@@ -10,3 +15,8 @@ Pick the build instructions for your distribution:
 
 * [Build on Ubuntu 24.04](Build-on-Ubuntu-24.04) (deprecated)
 * [Build on Ubuntu 26.04](Build-on-Ubuntu-26.04) (recommended)
+
+## Other platforms
+
+* [Build on Mac OS X](Build-on-Mac-OS-X)
+* [Build on Windows](Build-on-Windows)
