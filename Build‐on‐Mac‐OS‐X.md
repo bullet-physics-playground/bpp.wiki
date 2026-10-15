@@ -94,5 +94,51 @@ Run bpp:
 open release/bpp.app
 ```
 
+
+## Building bpp with the embedded POV-Ray VFE (`USE_VFE=1`)
+
+By default bpp shells out to a separate `povray`/`pvengine` process for the
+F6 quick render. `USE_VFE=1` instead pulls POV-Ray's own Virtual Front End
+into bpp itself, for a live preview with Esc to cancel. This is experimental
+and requires a full POV-Ray source build, so it is not covered by the
+prebuilt release binaries.
+
+Prerequisites (in addition to the ones above):
+
+```bash
+brew install autoconf automake boost zlib libpng jpeg-turbo libtiff
+```
+
+Clone and configure a sibling POV-Ray source checkout (must sit next to
+`bpp/`, not inside it):
+```bash
+cd
+git clone https://github.com/POV-Ray/povray --depth=1
+cd povray
+./prebuild.sh
+./configure COMPILED_BY="your name <your@email>"
+cd ../bpp
+```
+
+Build the VFE static library:
+```bash
+cd povray-macos
+qmake povvfe.pro && make
+cd ..
+```
+
+Build bpp with the VFE flag enabled:
+```bash
+qmake "USE_VFE=1" bpp.pro && make release
+```
+
+Notes:
+* `qmake`/`make`'s timestamp tracking will **not** notice that the `USE_VFE`
+  define changed -- re-run `qmake "USE_VFE=..." bpp.pro` (and force a clean
+  rebuild of `release/.obj` if needed) whenever you flip the flag.
+* The VFE build is AGPLv3-licensed through POV-Ray; only distribute a
+  `USE_VFE=1` binary after a deliberate licensing decision.
+
+
 ---
 *[Bullet Physics Playground](https://github.com/bullet-physics-playground/bpp) | [Documentation Wiki](https://github.com/bullet-physics-playground/bpp/wiki)*
