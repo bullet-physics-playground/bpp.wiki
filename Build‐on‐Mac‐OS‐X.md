@@ -7,7 +7,7 @@
 
 Install the build dependencies with [Homebrew](https://brew.sh/):
 ```bash
-brew install git povray openscad@snapshot qt@5 assimp cmake bullet lua boost sdl2 sdl12-compat sdl2_mixer freeglut
+brew install git povray openscad@snapshot qt@5 assimp cmake bullet lua boost sdl2 sdl12-compat sdl2_mixer freeglut pkg-config
 ```
 
 `boost` is only needed to build the luabind fork below (bpp itself doesn't
