@@ -8,13 +8,20 @@ MSYS2's MinGW-w64 packages give bpp a native Windows build (no POSIX
 compatibility layer, unlike Cygwin), with `pacman` handling every dependency
 except luabind and libQGLViewer, which are built from source below.
 
+These instructions use MSYS2's **UCRT64** environment (its default, built on
+Windows' Universal C Runtime), as bpp's CI and its release installers do
+since November 2026. An older setup in the MINGW64 environment still builds,
+but its packages are separate (`mingw-w64-x86_64-*` rather than
+`mingw-w64-ucrt-x86_64-*`), so install the ones below and work in the
+UCRT64 shell.
+
 Next, run:
 ```bash
 pacman -Syu
-pacman -S --needed mingw-w64-x86_64-github-cli git base-devel mingw-w64-x86_64-toolchain mingw-w64-x86_64-qt-creator mingw-w64-x86_64-qt5 mingw-w64-x86_64-assimp mingw-w64-x86_64-glew mingw-w64-x86_64-SDL2 mingw-w64-x86_64-sdl2_mixer mingw-w64-x86_64-boost mingw-w64-x86_64-lua51 unzip mingw-w64-x86_64-cmake mingw-w64-x86_64-ninja mingw-w64-x86_64-bullet mingw-w64-x86_64-angleproject mingw-w64-x86_64-freeglut mingw-w64-x86_64-nsis
+pacman -S --needed mingw-w64-ucrt-x86_64-github-cli git base-devel mingw-w64-ucrt-x86_64-toolchain mingw-w64-ucrt-x86_64-qt-creator mingw-w64-ucrt-x86_64-qt5 mingw-w64-ucrt-x86_64-assimp mingw-w64-ucrt-x86_64-glew mingw-w64-ucrt-x86_64-SDL2 mingw-w64-ucrt-x86_64-sdl2_mixer mingw-w64-ucrt-x86_64-boost mingw-w64-ucrt-x86_64-lua51 unzip mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja mingw-w64-ucrt-x86_64-bullet mingw-w64-ucrt-x86_64-angleproject mingw-w64-ucrt-x86_64-freeglut mingw-w64-ucrt-x86_64-nsis
 ```
 
-Run "MSYS2 MinGW 64-bit" from the Start menu.
+Run "MSYS2 UCRT64" from the Start menu, and use that shell for everything below.
 
 Clone and build the luabind fork -- the C++/Lua binding layer every bpp
 script runs through; no MSYS2 package exists for it, so it's always built
@@ -46,14 +53,14 @@ cd bpp
 qmake-qt5
 make
 windeployqt-qt5.exe --release --compiler-runtime --angle release/bpp.exe
-cp /mingw64/bin/libjpeg-8.dll release/
-cp /mingw64/bin/libtiff-6.dll release/
-cp /mingw64/bin/SDL2.dll release/
-cp /mingw64/bin/SDL2_mixer.dll release/
-cp /mingw64/bin/lua51.dll release/
-cp /mingw64/bin/libLinearMath.dll release/
-cp /mingw64/bin/libBullet* release/
-cp /mingw64/bin/libassimp-6.dll release/
+cp /ucrt64/bin/libjpeg-8.dll release/
+cp /ucrt64/bin/libtiff-6.dll release/
+cp /ucrt64/bin/SDL2.dll release/
+cp /ucrt64/bin/SDL2_mixer.dll release/
+cp /ucrt64/bin/lua51.dll release/
+cp /ucrt64/bin/libLinearMath.dll release/
+cp /ucrt64/bin/libBullet* release/
+cp /ucrt64/bin/libassimp-6.dll release/
 cp ../libQGLViewer/QGLViewer/QGLViewer3.dll release/
 ```
 
@@ -82,9 +89,9 @@ implications of statically linking POV-Ray's core into bpp.
 Install the extra MinGW-w64 packages POV-Ray's core needs (`boost` is
 already covered by the packages installed above):
 ```bash
-pacman -S --needed mingw-w64-x86_64-zlib mingw-w64-x86_64-libpng \
-                    mingw-w64-x86_64-libjpeg-turbo mingw-w64-x86_64-libtiff \
-                    mingw-w64-x86_64-pkgconf
+pacman -S --needed mingw-w64-ucrt-x86_64-zlib mingw-w64-ucrt-x86_64-libpng \
+                    mingw-w64-ucrt-x86_64-libjpeg-turbo mingw-w64-ucrt-x86_64-libtiff \
+                    mingw-w64-ucrt-x86_64-pkgconf
 ```
 
 Clone POV-Ray as a sibling checkout of `bpp/` (not inside it) — no configure
