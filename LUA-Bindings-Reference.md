@@ -28,6 +28,17 @@ Every Object (and so every class above) can also be wrapped in an image texture 
 
 Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewer instance `v` itself (`v:loadSound()`/`v:playSound()`) rather than a dedicated Sound class - see Viewer's methods below. Likewise, per-step rigid-body contacts are read through `v:eachContact(function)`, not a bound contact-manifold class.
 
+#### Light sources
+
+POV-Ray's light sources, made in a script and added with `v:add` (taken out with `v:remove`); they light the 3D view and are written into every exported frame. When a script adds lights of its own, bpp's two default lights (`v.glLight0`, `glLight1`) are off, in the view and in the render. Base class [Light](https://github.com/bullet-physics-playground/bpp/blob/test-harness/src/objects/light.cpp#L119-L142), derived classes:
+* [PointLight](https://github.com/bullet-physics-playground/bpp/blob/test-harness/src/objects/light.cpp#L143-L146) - shines all round from a point
+* [SpotLight](https://github.com/bullet-physics-playground/bpp/blob/test-harness/src/objects/light.cpp#L147-L154) - a cone: full strength within `radius` degrees, gone by `falloff`
+* [CylinderLight](https://github.com/bullet-physics-playground/bpp/blob/test-harness/src/objects/light.cpp#L155-L162) - a round beam of parallel light, `radius` and `falloff` in units
+* [ParallelLight](https://github.com/bullet-physics-playground/bpp/blob/test-harness/src/objects/light.cpp#L163-L167) - light from one direction everywhere, as the sun's
+* [AreaLight](https://github.com/bullet-physics-playground/bpp/blob/test-harness/src/objects/light.cpp#L168-L170) - a point light spread over an area, for soft shadows in POV-Ray
+
+Any kind can also be an area light, and any kind a [LightSys](https://github.com/bullet-physics-playground/bpp/blob/test-harness/includes/bpp_lightsys.inc) lamp (`lumens`). Demos: [demo/lights](https://github.com/bullet-physics-playground/bpp/tree/test-harness/demo/lights); how the view shows each kind: [LIGHTS.md](https://github.com/bullet-physics-playground/bpp/blob/test-harness/LIGHTS.md). (These are on the `test-harness` branch for now.)
+
 #### Bullet Physics bindings
 
 * [src/lua_bullet.cpp](https://github.com/bullet-physics-playground/bpp/blob/master/src/lua_bullet.cpp) - the entry point; the registrations themselves are split across [lua_bullet_1.cpp](https://github.com/bullet-physics-playground/bpp/blob/master/src/lua_bullet_1.cpp)-[lua_bullet_4.cpp](https://github.com/bullet-physics-playground/bpp/blob/master/src/lua_bullet_4.cpp) / [https://pybullet.org/Bullet/BulletFull](https://pybullet.org/Bullet/BulletFull/)
@@ -53,6 +64,12 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
 * [QColor](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L475-L484)
 * [JoystickInfo](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L492-L509)
 * [SpaceNavigatorAxes](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L511-L520)
+* [Light](https://github.com/bullet-physics-playground/bpp/blob/test-harness/src/objects/light.cpp#L119-L142)
+* [PointLight](https://github.com/bullet-physics-playground/bpp/blob/test-harness/src/objects/light.cpp#L143-L146)
+* [SpotLight](https://github.com/bullet-physics-playground/bpp/blob/test-harness/src/objects/light.cpp#L147-L154)
+* [CylinderLight](https://github.com/bullet-physics-playground/bpp/blob/test-harness/src/objects/light.cpp#L155-L162)
+* [ParallelLight](https://github.com/bullet-physics-playground/bpp/blob/test-harness/src/objects/light.cpp#L163-L167)
+* [AreaLight](https://github.com/bullet-physics-playground/bpp/blob/test-harness/src/objects/light.cpp#L168-L170)
 
 ### Bullet Physics classes
 * [btBoxShape](https://pybullet.org/Bullet/BulletFull/classbtBoxShape.html)
@@ -136,6 +153,8 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
     * add(Object*)
     * add(table) - adds every Object in a Lua array table in one call, e.g. `v:add({sphere1, sphere2, cube1})`
     * remove(Object*) -> Object*
+    * add(Light*) - adds a light (PointLight, SpotLight ...); bpp keeps the script's handle, so the light stays the script's to change as it runs. Adding one twice is harmless
+    * remove(Light*) -> Light* - takes a light out; the script can change it and add it again
     * setTau(btScalar) - overall constraint solver Tau (see [Stepping the World](https://web.archive.org/web/20180103005719/http://bulletphysics.org/mediawiki-1.5.8/index.php/Stepping_the_World) -- bulletphysics.org itself now just redirects to a parked page, so this links to the last live archived copy)
     * setErp(btScalar)
     * setErp2(btScalar)
@@ -181,6 +200,7 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
       * cam Cam*
       * gravity btVector3
       * animationPeriod - the GUI's animation timer interval, in ms
+      * showLights bool - draws a marker for each light the script adds (View > Show Lights; on to begin with): a star in its colour, and a spot's cone, a cylinder's beam at its width, a parallel light's arrow, an area light's outline
       * showConstraints bool - toggles the [constraint debug-draw overlay](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L2805-L2994) (orange axes/points/frames on every added btTypedConstraint)
       * snMode int - SpaceNavigator 3D-mouse navigation mode
       * snLockHorizon bool
@@ -469,6 +489,63 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
       * ry btScalar
       * rz btScalar
   * operators: tostring, ==
+
+* **Light**
+  * what every light source has; made as one of the five kinds below. Positions are the world's (bpp's); the export negates z for POV-Ray, as for everything. Names follow POV-Ray's `light_source` keywords
+  * properties:
+      * pos btVector3 - where it is
+      * col string - its colour, `"#rrggbb"` or a colour name, as an object's `col`
+      * power double - multiplies `col` (default 1)
+      * lumens double - above 0: a LightSys lamp this bright, written with LightSys's `Light_Color()` and `Light_Fading()` (falling off with the square of the distance; `fade_*` and `power` are then not used). The view takes its hue from `col`
+      * lightsys string - a LightSys lamp's colour, as POV-Ray SDL written into the export as it is (`"Cl_Incandescent_60w"`, `"Blackbody(2700)"`); empty: `col`
+      * fade_distance double, fade_power double - fading with distance as POV-Ray's: `2 / (1 + (d/fade_distance)^fade_power)`; off at 0
+      * shadowless bool - casts no shadows and makes no highlights. As in POV-Ray, where it replaces `spotlight` or `cylinder` (bpp writes it last): a shadowless SpotLight renders as a point light, a shadowless CylinderLight as a parallel one
+      * media_interaction bool (default true), media_attenuation bool (default false)
+      * axis1 btVector3, axis2 btVector3, n1 int, n2 int - the area (`area_light axis1, axis2, n1, n2`): any kind is an area light when n1 and n2 are both above 0. The view shows it as a point at its middle; soft shadows are POV-Ray's
+      * adaptive int (above 0: on), jitter bool, circular bool, orient bool - the area's other settings
+      * looks_like Object* - an object, added with `v:add` where the light is, that shows the lamp: written inside the light in the export (not on its own) and casting no shadow (setting it sets the object's `castShadow` false, as POV-Ray's `no_shadow`); nil: none
+      * projected_through Object* - an object the light shines through, written as it is; the view ignores it
+  * methods:
+      * toPOV() -> string - the `light_source` block it exports
+  * operators: tostring
+
+* **PointLight** (inherits Light)
+  * shines all round from `pos`
+  * constructors:
+      * PointLight()
+      * PointLight(btVector3 pos)
+
+* **SpotLight** (inherits Light)
+  * a cone from `pos` toward `point_at`: full strength within `radius` degrees of its axis, nothing beyond `falloff`, POV-Ray's cubic between; `tightness` makes it fall away inside too. The view works POV-Ray's own formula, and a spot casts its shadow from where it is
+  * constructors:
+      * SpotLight() - radius 30, falloff 45, tightness 0 (POV-Ray's)
+      * SpotLight(btVector3 pos, btVector3 point_at)
+  * properties:
+      * point_at btVector3
+      * radius double, falloff double, tightness double
+
+* **CylinderLight** (inherits Light)
+  * a round beam of light parallel to its axis, from `pos` toward `point_at`: full strength within `radius` units of the axis, nothing beyond `falloff`
+  * constructors:
+      * CylinderLight() - radius 0.75, falloff 1, tightness 0 (POV-Ray's)
+      * CylinderLight(btVector3 pos, btVector3 point_at)
+  * properties:
+      * point_at btVector3
+      * radius double, falloff double, tightness double
+
+* **ParallelLight** (inherits Light)
+  * light from one direction everywhere, from `pos` toward `point_at`, as the sun's
+  * constructors:
+      * ParallelLight()
+      * ParallelLight(btVector3 pos, btVector3 point_at)
+  * properties:
+      * point_at btVector3
+
+* **AreaLight** (inherits Light)
+  * a point light with its area set from the start: 40 by 40, 4 by 4 lights, adaptive 1, jittered (as `includes/settings.inc`'s)
+  * constructors:
+      * AreaLight()
+      * AreaLight(btVector3 pos)
 
 ### Bullet Physics classes
 
