@@ -200,6 +200,7 @@ Any kind can also be an area light, and any kind a [LightSys](https://github.com
       * cam Cam*
       * gravity btVector3
       * animationPeriod - the GUI's animation timer interval, in ms
+      * shadowLight Light* - the light casting the shadow in the view: one the script added (shown whatever its strength; a shadowless one casts none, as in POV-Ray); nil (to begin with): the strongest at the camera that isn't shadowless
       * showLights bool - draws a marker for each light the script adds (View > Show Lights; on to begin with): a star in its colour, and a spot's cone, a cylinder's beam at its width, a parallel light's arrow, an area light's outline
       * showConstraints bool - toggles the [constraint debug-draw overlay](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L2805-L2994) (orange axes/points/frames on every added btTypedConstraint)
       * snMode int - SpaceNavigator 3D-mouse navigation mode
