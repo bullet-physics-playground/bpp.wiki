@@ -30,14 +30,14 @@ Sound effects (ticks, tocks, bells, ...) are loaded and played through the Viewe
 
 #### Light sources
 
-POV-Ray's light sources, made in a script and added with `v:add` (taken out with `v:remove`); they light the 3D view and are written into every exported frame. When a script adds lights of its own, bpp's two default lights (`v.glLight0`, `glLight1`) are off, in the view and in the render. Base class [Light](https://github.com/bullet-physics-playground/bpp/blob/test-harness/src/objects/light.cpp#L119-L142), derived classes:
-* [PointLight](https://github.com/bullet-physics-playground/bpp/blob/test-harness/src/objects/light.cpp#L143-L146) - shines all round from a point
-* [SpotLight](https://github.com/bullet-physics-playground/bpp/blob/test-harness/src/objects/light.cpp#L147-L154) - a cone: full strength within `radius` degrees, gone by `falloff`
-* [CylinderLight](https://github.com/bullet-physics-playground/bpp/blob/test-harness/src/objects/light.cpp#L155-L162) - a round beam of parallel light, `radius` and `falloff` in units
-* [ParallelLight](https://github.com/bullet-physics-playground/bpp/blob/test-harness/src/objects/light.cpp#L163-L167) - light from one direction everywhere, as the sun's
-* [AreaLight](https://github.com/bullet-physics-playground/bpp/blob/test-harness/src/objects/light.cpp#L168-L170) - a point light spread over an area, for soft shadows in POV-Ray
+POV-Ray's light sources, made in a script and added with `v:add` (taken out with `v:remove`); they light the 3D view and are written into every exported frame. When a script adds lights of its own, bpp's two default lights (`v.glLight0`, `glLight1`) are off, in the view and in the render. Base class [Light](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/light.cpp#L119-L142), derived classes:
+* [PointLight](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/light.cpp#L143-L146) - shines all round from a point
+* [SpotLight](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/light.cpp#L147-L154) - a cone: full strength within `radius` degrees, gone by `falloff`
+* [CylinderLight](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/light.cpp#L155-L162) - a round beam of parallel light, `radius` and `falloff` in units
+* [ParallelLight](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/light.cpp#L163-L167) - light from one direction everywhere, as the sun's
+* [AreaLight](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/light.cpp#L168-L170) - a point light spread over an area, for soft shadows in POV-Ray
 
-Any kind can also be an area light, and any kind a [LightSys](https://github.com/bullet-physics-playground/bpp/blob/test-harness/includes/bpp_lightsys.inc) lamp (`lumens`). Demos: [demo/lights](https://github.com/bullet-physics-playground/bpp/tree/test-harness/demo/lights); how the view shows each kind: [LIGHTS.md](https://github.com/bullet-physics-playground/bpp/blob/test-harness/LIGHTS.md). (These are on the `test-harness` branch for now.)
+Any kind can also be an area light, and any kind a [LightSys](https://github.com/bullet-physics-playground/bpp/blob/master/includes/bpp_lightsys.inc) lamp (`lumens`). Demos: [demo/lights](https://github.com/bullet-physics-playground/bpp/tree/master/demo/lights); how the view shows each kind: [LIGHTS.md](https://github.com/bullet-physics-playground/bpp/blob/master/LIGHTS.md).
 
 #### Bullet Physics bindings
 
@@ -64,12 +64,12 @@ Any kind can also be an area light, and any kind a [LightSys](https://github.com
 * [QColor](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L475-L484)
 * [JoystickInfo](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L492-L509)
 * [SpaceNavigatorAxes](https://github.com/bullet-physics-playground/bpp/blob/master/src/viewer.cpp#L511-L520)
-* [Light](https://github.com/bullet-physics-playground/bpp/blob/test-harness/src/objects/light.cpp#L119-L142)
-* [PointLight](https://github.com/bullet-physics-playground/bpp/blob/test-harness/src/objects/light.cpp#L143-L146)
-* [SpotLight](https://github.com/bullet-physics-playground/bpp/blob/test-harness/src/objects/light.cpp#L147-L154)
-* [CylinderLight](https://github.com/bullet-physics-playground/bpp/blob/test-harness/src/objects/light.cpp#L155-L162)
-* [ParallelLight](https://github.com/bullet-physics-playground/bpp/blob/test-harness/src/objects/light.cpp#L163-L167)
-* [AreaLight](https://github.com/bullet-physics-playground/bpp/blob/test-harness/src/objects/light.cpp#L168-L170)
+* [Light](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/light.cpp#L119-L142)
+* [PointLight](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/light.cpp#L143-L146)
+* [SpotLight](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/light.cpp#L147-L154)
+* [CylinderLight](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/light.cpp#L155-L162)
+* [ParallelLight](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/light.cpp#L163-L167)
+* [AreaLight](https://github.com/bullet-physics-playground/bpp/blob/master/src/objects/light.cpp#L168-L170)
 
 ### Bullet Physics classes
 * [btBoxShape](https://pybullet.org/Bullet/BulletFull/classbtBoxShape.html)
