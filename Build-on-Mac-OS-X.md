@@ -114,8 +114,9 @@ Clone and configure a sibling POV-Ray source checkout (must sit next to
 ```bash
 cd
 git clone https://github.com/POV-Ray/povray --depth=1
-cd povray
+cd povray/unix
 ./prebuild.sh
+cd ..
 ./configure COMPILED_BY="your name <your@email>"
 cd ../bpp
 ```
