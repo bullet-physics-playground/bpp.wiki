@@ -117,7 +117,7 @@ git clone https://github.com/POV-Ray/povray --depth=1
 cd povray/unix
 ./prebuild.sh
 cd ..
-./configure COMPILED_BY="your name <your@email>"
+./configure COMPILED_BY="your name <your@email>" --with-libpng=/opt/homebrew/opt/libpng/lib --with-libjpeg=/opt/homebrew/opt/libjpeg-turbo/lib --with-libtiff=/opt/homebrew/opt/libtiff/lib
 cd ../bpp
 ```
 
